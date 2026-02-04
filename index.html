@@ -103,12 +103,6 @@
             box-shadow: var(--shadow);
         }
 
-        .glass-dark {
-            background: rgba(44, 62, 80, 0.9);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
         /* ===== Typography ===== */
         h1, h2, h3, h4, h5, h6 {
             font-weight: 800;
@@ -153,7 +147,6 @@
             align-items: center;
         }
 
-        /* Logo */
         .logo {
             display: flex;
             align-items: center;
@@ -162,8 +155,8 @@
         }
 
         .logo-icon {
-            width: 60px;
-            height: 60px;
+            width: 50px;
+            height: 50px;
             background: var(--gradient-primary);
             border-radius: var(--radius-lg);
             display: flex;
@@ -171,25 +164,12 @@
             justify-content: center;
             color: white;
             font-size: 24px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .logo-icon::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
-            background-size: 20px 20px;
-            animation: float 20s linear infinite;
+            box-shadow: var(--shadow);
         }
 
         .logo-text h1 {
-            font-size: 28px;
-            margin-bottom: 5px;
+            font-size: 24px;
+            margin-bottom: 2px;
         }
 
         .logo-text p {
@@ -201,7 +181,7 @@
         /* Navigation */
         .nav-links {
             display: flex;
-            gap: 10px;
+            gap: 5px;
             list-style: none;
         }
 
@@ -209,44 +189,45 @@
             text-decoration: none;
             color: var(--dark);
             font-weight: 700;
-            padding: 12px 25px;
+            padding: 10px 20px;
             border-radius: var(--radius);
             transition: var(--transition);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             position: relative;
             overflow: hidden;
+            font-size: 14px;
         }
 
         .nav-links a::before {
             content: '';
             position: absolute;
             top: 0;
-            left: -100%;
-            width: 100%;
+            right: 0; /* RTL start */
+            width: 0%;
             height: 100%;
             background: var(--gradient-primary);
             transition: var(--transition);
             z-index: -1;
+            opacity: 0.1;
         }
 
         .nav-links a:hover::before,
         .nav-links a.active::before {
-            left: 0;
+            width: 100%;
         }
 
-        .nav-links a:hover,
         .nav-links a.active {
-            color: white;
-            transform: translateY(-2px);
+            color: var(--primary);
+            background: rgba(46, 134, 193, 0.05);
         }
 
         .nav-badge {
             background: var(--accent);
             color: white;
-            font-size: 11px;
-            padding: 3px 8px;
+            font-size: 10px;
+            padding: 2px 6px;
             border-radius: 10px;
             margin-right: 5px;
         }
@@ -255,12 +236,12 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 10px;
         }
 
         .action-btn {
-            width: 45px;
-            height: 45px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             border: none;
             background: var(--light);
@@ -270,62 +251,42 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             position: relative;
         }
 
         .action-btn:hover {
-            background: var(--gradient-primary);
+            background: var(--primary);
             color: white;
             transform: translateY(-2px);
-            box-shadow: var(--shadow);
         }
 
         .notification-count {
             position: absolute;
-            top: -5px;
-            right: -5px;
+            top: -2px;
+            right: -2px;
             background: var(--warning);
             color: white;
-            font-size: 11px;
-            min-width: 20px;
-            height: 20px;
+            font-size: 10px;
+            min-width: 18px;
+            height: 18px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        .user-dropdown {
-            position: relative;
-        }
-
-        .user-avatar {
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid var(--primary-light);
-            cursor: pointer;
-        }
-
-        .user-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            border: 2px solid white;
         }
 
         /* ===== Sidebar ===== */
         .sidebar {
             position: fixed;
             right: 0;
-            top: 90px;
-            width: 280px;
-            height: calc(100vh - 90px);
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            border-right: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 30px 20px;
+            top: 80px;
+            width: 260px;
+            height: calc(100vh - 80px);
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.05);
+            padding: 20px;
             overflow-y: auto;
             z-index: 999;
             transform: translateX(0);
@@ -336,42 +297,15 @@
             transform: translateX(100%);
         }
 
-        .sidebar-toggle {
-            position: fixed;
-            right: 20px;
-            top: 100px;
-            z-index: 1000;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--gradient-primary);
-            color: white;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            box-shadow: var(--shadow);
-        }
-
         /* ===== Main Content ===== */
         .main-content {
-            margin-right: 280px;
+            margin-right: 260px;
             padding: 100px 20px 50px;
             transition: var(--transition);
         }
 
         .main-content.expanded {
             margin-right: 0;
-        }
-
-        /* ===== Dashboard Grid ===== */
-        .dashboard-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin-bottom: 30px;
         }
 
         /* ===== Cards ===== */
@@ -382,6 +316,7 @@
             box-shadow: var(--shadow);
             transition: var(--transition);
             border: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 20px;
         }
 
         .card:hover {
@@ -394,6 +329,8 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
         }
 
         .card-title {
@@ -405,20 +342,10 @@
             gap: 10px;
         }
 
-        .card-icon {
-            width: 45px;
-            height: 45px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-        }
-
         /* ===== Stats Cards ===== */
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
             margin-bottom: 30px;
         }
@@ -431,73 +358,32 @@
             overflow: hidden;
         }
 
-        .stat-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
-        }
-
-        .stat-card.primary {
-            background: var(--gradient-primary);
-        }
-
-        .stat-card.success {
-            background: var(--gradient-primary);
-        }
-
-        .stat-card.warning {
-            background: var(--gradient-accent);
-        }
-
-        .stat-card.dark {
-            background: var(--gradient-dark);
-        }
+        .stat-card.primary { background: var(--gradient-primary); }
+        .stat-card.success { background: var(--gradient-primary); }
+        .stat-card.warning { background: var(--gradient-accent); }
+        .stat-card.dark { background: var(--gradient-dark); }
 
         .stat-icon {
             position: absolute;
             top: 20px;
             left: 20px;
             font-size: 40px;
-            opacity: 0.3;
+            opacity: 0.2;
         }
 
-        .stat-content {
-            position: relative;
-            z-index: 1;
-        }
+        .stat-content { position: relative; z-index: 1; }
 
-        .stat-value {
-            font-size: 32px;
-            font-weight: 900;
-            margin-bottom: 5px;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-
+        .stat-value { font-size: 28px; font-weight: 900; margin-bottom: 5px; }
+        .stat-label { font-size: 13px; opacity: 0.9; }
+        
         .stat-change {
             display: inline-block;
-            padding: 3px 10px;
-            border-radius: 15px;
-            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
             font-weight: 700;
             margin-top: 10px;
-        }
-
-        .stat-change.positive {
             background: rgba(255,255,255,0.2);
-        }
-
-        /* ===== Charts ===== */
-        .chart-container {
-            height: 300px;
-            position: relative;
         }
 
         /* ===== Tables ===== */
@@ -505,7 +391,6 @@
             overflow-x: auto;
             border-radius: var(--radius);
             background: white;
-            box-shadow: var(--shadow);
         }
 
         .data-table {
@@ -514,118 +399,101 @@
         }
 
         .data-table th {
-            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            background: var(--dark);
             color: white;
-            padding: 20px;
+            padding: 15px;
             text-align: right;
             font-weight: 700;
-            font-size: 16px;
+            font-size: 14px;
         }
 
         .data-table td {
-            padding: 18px 20px;
+            padding: 15px;
             border-bottom: 1px solid #eee;
+            font-size: 14px;
         }
 
-        .data-table tr:hover {
-            background: #f8f9fa;
+        .data-table tr:hover { background: #f8f9fa; }
+
+        .badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
         }
+        
+        .bg-primary { background: var(--primary); color: white; }
+        .bg-success { background: var(--success); color: white; }
+        .bg-warning { background: var(--warning); color: white; }
+        .bg-danger { background: var(--warning); color: white; }
+        .bg-info { background: var(--info); color: white; }
+
+        .status-confirmed { background: #e8f5e9; color: #2e7d32; }
+        .status-pending { background: #fff3e0; color: #ef6c00; }
+        .status-cancelled { background: #ffebee; color: #c62828; }
+        .status-completed { background: #e3f2fd; color: #1565c0; }
 
         /* ===== Forms ===== */
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 10px;
-            font-weight: 700;
-            color: var(--dark);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--dark); font-size: 14px; }
+        
         .form-control {
             width: 100%;
-            padding: 15px 20px;
+            padding: 12px 15px;
             border: 2px solid #e9ecef;
             border-radius: var(--radius);
             font-family: 'Cairo', sans-serif;
-            font-size: 16px;
+            font-size: 14px;
             transition: var(--transition);
-            background: white;
+            background: #f8f9fa;
         }
 
         .form-control:focus {
             outline: none;
             border-color: var(--primary);
+            background: white;
             box-shadow: 0 0 0 3px rgba(46, 134, 193, 0.1);
         }
 
         /* ===== Buttons ===== */
         .btn {
-            padding: 14px 30px;
+            padding: 12px 25px;
             border-radius: var(--radius);
             border: none;
             font-family: 'Cairo', sans-serif;
             font-weight: 700;
-            font-size: 16px;
+            font-size: 14px;
             cursor: pointer;
             transition: var(--transition);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
             text-decoration: none;
         }
 
-        .btn-primary {
-            background: var(--gradient-primary);
-            color: white;
-        }
+        .btn-primary { background: var(--gradient-primary); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(46, 134, 193, 0.3); }
+        
+        .btn-success { background: var(--secondary); color: white; }
+        .btn-danger { background: var(--warning); color: white; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-block { width: 100%; }
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(46, 134, 193, 0.3);
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            background: #f0f0f0;
+            cursor: pointer;
+            color: var(--dark);
+            transition: 0.2s;
         }
+        .btn-icon:hover { background: var(--primary); color: white; }
 
-        .btn-success {
-            background: var(--secondary);
-            color: white;
-        }
-
-        .btn-warning {
-            background: var(--accent);
-            color: white;
-        }
-
-        .btn-danger {
-            background: var(--warning);
-            color: white;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-outline:hover {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-lg {
-            padding: 18px 40px;
-            font-size: 18px;
-        }
-
-        .btn-block {
-            width: 100%;
-        }
-
-        /* ===== Booking System ===== */
+        /* ===== Booking Wizard ===== */
         .booking-wizard {
             background: white;
             border-radius: var(--radius-xl);
@@ -643,26 +511,28 @@
         .wizard-steps {
             display: flex;
             justify-content: center;
-            gap: 10px;
+            gap: 15px;
             margin-top: 20px;
         }
 
         .wizard-step {
-            width: 40px;
-            height: 40px;
+            width: 35px;
+            height: 35px;
             border-radius: 50%;
             background: rgba(255,255,255,0.2);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
+            font-size: 14px;
             transition: var(--transition);
         }
 
         .wizard-step.active {
             background: white;
             color: var(--primary);
-            transform: scale(1.1);
+            transform: scale(1.2);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
         }
 
         .wizard-step.completed {
@@ -670,140 +540,88 @@
             color: white;
         }
 
-        .wizard-content {
-            padding: 40px;
-        }
-
-        /* ===== Calendar ===== */
-        #calendar {
-            background: white;
-            border-radius: var(--radius-lg);
-            padding: 20px;
-            box-shadow: var(--shadow);
-        }
-
-        /* ===== Courts Grid ===== */
-        .courts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 25px;
-        }
-
-        .court-card {
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            background: white;
-        }
-
-        .court-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .court-image {
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .court-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .court-card:hover .court-image img {
-            transform: scale(1.05);
-        }
-
-        .court-badge {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 800;
-            color: white;
-        }
-
-        .court-badge.vip {
-            background: var(--accent);
-        }
-
-        .court-badge.available {
-            background: var(--success);
-        }
-
-        .court-badge.booked {
-            background: var(--warning);
-        }
-
-        .court-content {
-            padding: 25px;
-        }
-
-        .court-features {
-            display: flex;
-            gap: 15px;
-            margin: 15px 0;
-            flex-wrap: wrap;
-        }
-
-        .court-feature {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 14px;
-            color: var(--gray);
-        }
+        .wizard-content { padding: 30px; }
+        
+        .wizard-step-content { display: none; animation: fadeIn 0.5s; }
+        .wizard-step-content.active { display: block; }
 
         /* ===== Time Slots ===== */
         .time-slots-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
             gap: 15px;
-            margin: 25px 0;
+            margin: 20px 0;
         }
 
         .time-slot {
-            padding: 15px 10px;
+            padding: 12px;
             text-align: center;
             border-radius: var(--radius);
             background: #f8f9fa;
             border: 2px solid transparent;
             cursor: pointer;
             transition: var(--transition);
-            position: relative;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 14px;
         }
 
-        .time-slot:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
+        .time-slot:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .time-slot.selected { background: var(--gradient-primary); color: white; box-shadow: var(--shadow); border-color: transparent; }
+        .time-slot.booked { background: #e9ecef; color: #ccc; cursor: not-allowed; text-decoration: line-through; }
+
+        /* ===== Courts Grid ===== */
+        .courts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
         }
 
-        .time-slot.selected {
-            background: var(--gradient-primary);
-            color: white;
+        .court-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
             box-shadow: var(--shadow);
+            background: white;
+            border: 1px solid #eee;
         }
 
-        .time-slot.booked {
-            background: #e9ecef;
-            color: var(--light-gray);
-            cursor: not-allowed;
+        .court-image {
+            height: 160px;
+            overflow: hidden;
+            position: relative;
         }
 
-        .time-slot.booked::after {
-            content: '✗';
+        .court-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .court-badge {
             position: absolute;
-            top: 5px;
-            left: 5px;
-            color: var(--warning);
-            font-size: 12px;
+            top: 10px;
+            right: 10px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .court-content { padding: 20px; }
+        
+        .court-features {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .feature-tag {
+            background: #f0f0f0;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            color: #666;
         }
 
         /* ===== Modals ===== */
@@ -814,273 +632,133 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(10px);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
             z-index: 2000;
             align-items: center;
             justify-content: center;
-            animation: fadeIn 0.3s ease;
+            padding: 20px;
         }
 
-        .modal.active {
-            display: flex;
-        }
+        .modal.active { display: flex; animation: fadeIn 0.2s; }
 
         .modal-content {
             background: white;
             border-radius: var(--radius-xl);
-            max-width: 800px;
-            width: 90%;
+            width: 100%;
+            max-width: 600px;
             max-height: 90vh;
             overflow-y: auto;
-            animation: slideUp 0.4s ease;
+            animation: slideUp 0.3s;
+            position: relative;
         }
 
         .modal-header {
-            padding: 30px;
+            padding: 20px 25px;
             background: var(--gradient-primary);
             color: white;
-            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
         }
 
         .modal-close {
             background: none;
             border: none;
             color: white;
-            font-size: 24px;
+            font-size: 20px;
             cursor: pointer;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+            width: 30px;
+            height: 30px;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: var(--transition);
+            border-radius: 50%;
         }
+        .modal-close:hover { background: rgba(255,255,255,0.2); }
 
-        .modal-close:hover {
-            background: rgba(255,255,255,0.2);
-        }
+        .modal-body { padding: 25px; }
 
-        .modal-body {
-            padding: 30px;
-        }
-
-        /* ===== Animations ===== */
-        @keyframes float {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            100% { transform: translate(100px, 100px) rotate(360deg); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideUp {
-            from { transform: translateY(50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* ===== Notification System ===== */
+        /* ===== Notifications ===== */
         .notification-container {
             position: fixed;
-            top: 100px;
+            top: 90px;
             left: 20px;
-            z-index: 2000;
+            z-index: 3000;
             display: flex;
             flex-direction: column;
             gap: 10px;
-            max-width: 400px;
+            pointer-events: none;
         }
 
         .notification {
             background: white;
             border-radius: var(--radius);
-            padding: 20px;
+            padding: 15px 20px;
             box-shadow: var(--shadow-lg);
             display: flex;
             align-items: center;
             gap: 15px;
-            animation: slideInLeft 0.3s ease;
-            border-right: 4px solid;
+            min-width: 300px;
+            pointer-events: auto;
+            animation: slideInLeft 0.3s;
+            border-right: 4px solid var(--primary);
         }
 
-        .notification.success {
-            border-color: var(--success);
-        }
-
-        .notification.warning {
-            border-color: var(--warning);
-        }
-
-        .notification.info {
-            border-color: var(--info);
-        }
-
+        .notification.success { border-right-color: var(--success); }
+        .notification.error { border-right-color: var(--warning); }
+        
         .notification-icon {
-            width: 40px;
-            height: 40px;
+            width: 35px;
+            height: 35px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 18px;
             color: white;
         }
 
-        .notification.success .notification-icon {
-            background: var(--success);
-        }
+        .notification.success .notification-icon { background: var(--success); }
+        .notification.error .notification-icon { background: var(--warning); }
 
-        .notification.warning .notification-icon {
-            background: var(--warning);
-        }
-
-        .notification.info .notification-icon {
-            background: var(--info);
-        }
+        /* ===== Animations ===== */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 
         /* ===== Responsive Design ===== */
-        @media (max-width: 1200px) {
-            .sidebar {
-                width: 250px;
-            }
-            
-            .main-content {
-                margin-right: 250px;
-            }
-        }
-
         @media (max-width: 992px) {
-            .sidebar {
-                transform: translateX(100%);
-            }
-            
-            .sidebar.active {
-                transform: translateX(0);
-            }
-            
-            .main-content {
-                margin-right: 0;
-            }
-            
-            .nav-links {
-                display: none;
-            }
-            
-            .mobile-menu-btn {
-                display: block;
-            }
+            .sidebar { transform: translateX(100%); }
+            .sidebar.active { transform: translateX(0); }
+            .main-content { margin-right: 0; }
+            .nav-links { display: none; }
         }
 
         @media (max-width: 768px) {
-            .dashboard-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .wizard-steps {
-                flex-wrap: wrap;
-            }
-            
-            .court-features {
-                flex-direction: column;
-                gap: 10px;
-            }
+            .stats-grid { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; gap: 15px; }
+            .header-actions { width: 100%; justify-content: space-between; }
+            .wizard-steps { gap: 5px; }
+            .wizard-step { width: 30px; height: 30px; font-size: 12px; }
         }
 
-        @media (max-width: 576px) {
-            .header-content {
-                flex-direction: column;
-                gap: 20px;
-            }
-            
-            .header-actions {
-                width: 100%;
-                justify-content: space-between;
-            }
-            
-            .modal-content {
-                width: 95%;
-            }
-        }
+        /* ===== Utility Classes ===== */
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 10px; }
+        .mb-2 { margin-bottom: 10px; }
+        .d-flex { display: flex; }
+        .justify-between { justify-content: space-between; }
+        .align-center { align-items: center; }
+        .gap-2 { gap: 10px; }
+        .hidden { display: none !important; }
 
-        /* ===== Loading States ===== */
-        .loading {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .loading::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            animation: loading 1.5s infinite;
-        }
-
-        @keyframes loading {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
-
-        /* ===== Custom Scrollbar ===== */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1;
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--primary);
-            border-radius: 4px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-dark);
-        }
-
-        /* ===== Print Styles ===== */
-        @media print {
-            header, .sidebar, .modal, .notification-container {
-                display: none !important;
-            }
-            
-            .main-content {
-                margin: 0 !important;
-                padding: 20px !important;
-            }
-            
-            .card {
-                box-shadow: none !important;
-                border: 1px solid #ddd !important;
-            }
-        }
+        /* Calendar Override */
+        #bookingCalendar { direction: ltr; } /* FullCalendar handles logic, we just flip text in config */
+        .fc-toolbar-title { font-family: 'Cairo', sans-serif !important; }
+        .fc-button-primary { background: var(--primary) !important; border: none !important; }
+        .fc-daygrid-day { font-family: 'Cairo', sans-serif; }
     </style>
 </head>
 <body>
@@ -1092,165 +770,83 @@
         <div class="container">
             <div class="header-content">
                 <!-- Logo -->
-                <a href="#" class="logo">
+                <a href="#" class="logo" onclick="showSection('dashboard'); return false;">
                     <div class="logo-icon">
                         <i class="fas fa-futbol"></i>
                     </div>
                     <div class="logo-text">
                         <h1 class="text-gradient">ملاعب السلام</h1>
-                        <p>نظام إدارة الحجوزات المتكامل</p>
+                        <p>نظام الإدارة المتكامل</p>
                     </div>
                 </a>
 
                 <!-- Navigation -->
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="#dashboard" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
-                    <li><a href="#booking"><i class="fas fa-calendar-plus"></i> حجز جديد <span class="nav-badge">جديد</span></a></li>
-                    <li><a href="#bookings"><i class="fas fa-list"></i> الحجوزات <span class="nav-badge" id="activeBookingsCount">5</span></a></li>
-                    <li><a href="#courts"><i class="fas fa-map-marker-alt"></i> الملاعب</a></li>
-                    <li><a href="#reports"><i class="fas fa-chart-bar"></i> التقارير</a></li>
-                    <li><a href="#customers"><i class="fas fa-users"></i> العملاء</a></li>
-                    <li><a href="#settings"><i class="fas fa-cog"></i> الإعدادات</a></li>
+                    <li><a href="#" onclick="showSection('dashboard'); return false;" class="active" id="nav-dashboard"><i class="fas fa-home"></i> الرئيسية</a></li>
+                    <li><a href="#" onclick="showSection('booking'); return false;" id="nav-booking"><i class="fas fa-calendar-plus"></i> حجز جديد</a></li>
+                    <li><a href="#" onclick="showSection('bookings'); return false;" id="nav-bookings"><i class="fas fa-list"></i> الحجوزات <span class="nav-badge" id="activeBookingsCount">0</span></a></li>
+                    <li><a href="#" onclick="showSection('courts'); return false;" id="nav-courts"><i class="fas fa-map-marker-alt"></i> الملاعب</a></li>
                 </ul>
 
                 <!-- Header Actions -->
                 <div class="header-actions">
-                    <button class="action-btn" id="searchBtn" title="بحث">
-                        <i class="fas fa-search"></i>
-                    </button>
-                    
-                    <button class="action-btn" id="notificationBtn" title="الإشعارات">
+                    <button class="action-btn" title="الإشعارات">
                         <i class="fas fa-bell"></i>
                         <span class="notification-count">3</span>
                     </button>
-                    
-                    <button class="action-btn" id="fullscreenBtn" title="ملء الشاشة">
-                        <i class="fas fa-expand"></i>
-                    </button>
-                    
-                    <div class="user-dropdown">
-                        <div class="user-avatar" id="userMenuBtn">
-                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" alt="Admin">
-                        </div>
-                        <div class="dropdown-menu" id="userMenu" style="display: none;">
-                            <!-- سيتم إضافته بالجافاسكريبت -->
-                        </div>
+                    <div class="user-avatar" style="width: 40px; height: 40px; border-radius: 50%; overflow: hidden; border: 2px solid var(--primary);">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=admin" alt="Admin" style="width: 100%; height: 100%;">
                     </div>
+                    <button class="action-btn mobile-menu-btn" style="display: none;" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Sidebar Toggle -->
-    <button class="sidebar-toggle" id="sidebarToggle">
-        <i class="fas fa-bars"></i>
-    </button>
-
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
-        <!-- Quick Stats -->
-        <div class="card" style="background: var(--gradient-primary); color: white;">
-            <div class="card-header">
-                <h3 class="card-title">إحصائيات سريعة</h3>
-                <i class="fas fa-chart-line"></i>
-            </div>
-            <div class="quick-stats">
-                <div class="stat-item">
-                    <div class="stat-label">الإشغال اليوم</div>
-                    <div class="stat-value">85%</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-label">الإيرادات</div>
-                    <div class="stat-value">12,450 ر.س</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-label">العملاء النشطين</div>
-                    <div class="stat-value">48</div>
-                </div>
+        <div class="card" style="background: var(--dark); color: white; border: none;">
+            <h4 class="mb-2">الإشغال اليوم</h4>
+            <div style="font-size: 32px; font-weight: 800;">85%</div>
+            <div style="height: 5px; background: rgba(255,255,255,0.2); margin-top: 10px; border-radius: 5px;">
+                <div style="width: 85%; height: 100%; background: var(--success); border-radius: 5px;"></div>
             </div>
         </div>
 
-        <!-- Today's Bookings -->
         <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">حجوزات اليوم</h3>
-                <span class="badge bg-primary">15</span>
-            </div>
-            <div class="today-bookings" id="todayBookings">
-                <!-- سيتم ملؤها جافاسكريبت -->
-            </div>
+            <h5 class="card-title" style="margin-bottom: 15px;">إجراءات سريعة</h5>
+            <button class="btn btn-primary btn-block mb-2" onclick="showSection('booking')">
+                <i class="fas fa-plus"></i> حجز جديد
+            </button>
+            <button class="btn btn-outline btn-block" onclick="openCourtModal()">
+                <i class="fas fa-plus-circle"></i> إضافة ملعب
+            </button>
         </div>
 
-        <!-- Quick Actions -->
         <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">إجراءات سريعة</h3>
+            <h5 class="card-title">الملخص المالي</h5>
+            <div class="d-flex justify-between align-center mb-2">
+                <span>إيرادات اليوم:</span>
+                <strong style="color: var(--success);">12,450 ر.س</strong>
             </div>
-            <div class="quick-actions">
-                <button class="btn btn-outline btn-block" onclick="openNewBooking()">
-                    <i class="fas fa-plus-circle"></i> حجز جديد
-                </button>
-                <button class="btn btn-outline btn-block" onclick="openReports()">
-                    <i class="fas fa-file-invoice"></i> تقرير شهري
-                </button>
-                <button class="btn btn-outline btn-block" onclick="openCustomers()">
-                    <i class="fas fa-user-plus"></i> إضافة عميل
-                </button>
-                <button class="btn btn-outline btn-block" onclick="openSettings()">
-                    <i class="fas fa-cog"></i> الإعدادات
-                </button>
-            </div>
-        </div>
-
-        <!-- System Status -->
-        <div class="card">
-            <div class="card-header">
-                <h3 class="card-title">حالة النظام</h3>
-                <div class="status-indicator active"></div>
-            </div>
-            <div class="system-status">
-                <div class="status-item">
-                    <span>قاعدة البيانات</span>
-                    <span class="status-online">متصل</span>
-                </div>
-                <div class="status-item">
-                    <span>الدفع الإلكتروني</span>
-                    <span class="status-online">فعال</span>
-                </div>
-                <div class="status-item">
-                    <span>النسخ الاحتياطي</span>
-                    <span class="status-offline">أمس 02:00</span>
-                </div>
+            <div class="d-flex justify-between align-center">
+                <span>الحجوزات النشطة:</span>
+                <strong>15</strong>
             </div>
         </div>
     </aside>
 
     <!-- Main Content -->
     <main class="main-content" id="mainContent">
+        
         <!-- Dashboard Section -->
         <section id="dashboard" class="dashboard-section">
-            <!-- Welcome Card -->
-            <div class="card glass" data-aos="fade-up">
+            <div class="card" data-aos="fade-up">
                 <div class="card-header">
-                    <h2 class="card-title">مرحباً بك، <span class="text-gradient">أحمد!</span></h2>
-                    <p>الأحد، 15 ديسمبر 2024</p>
-                </div>
-                <div class="welcome-content">
-                    <p>نظام إدارة حجوزات ملاعب السلام يساعدك في إدارة جميع عمليات الحجز والدفع والتقارير في مكان واحد.</p>
-                    <div class="welcome-stats">
-                        <div class="stat">
-                            <div class="stat-value">15</div>
-                            <div class="stat-label">حجز نشط</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value">8,500 ر.س</div>
-                            <div class="stat-label">إيرادات اليوم</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-value">92%</div>
-                            <div class="stat-label">رضا العملاء</div>
-                        </div>
-                    </div>
+                    <h2 class="card-title">نظرة عامة <span class="text-gradient">أهلاً بك!</span></h2>
+                    <span style="color: var(--gray); font-size: 14px;">تاريخ اليوم: <span id="currentDateDisplay"></span></span>
                 </div>
             </div>
 
@@ -1259,73 +855,34 @@
                 <div class="stat-card primary">
                     <i class="stat-icon fas fa-calendar-check"></i>
                     <div class="stat-content">
-                        <div class="stat-value">156</div>
+                        <div class="stat-value" id="stat-total-bookings">0</div>
                         <div class="stat-label">إجمالي الحجوزات</div>
-                        <span class="stat-change positive">+12% هذا الشهر</span>
+                        <span class="stat-change">نشط</span>
                     </div>
                 </div>
                 
                 <div class="stat-card success">
                     <i class="stat-icon fas fa-money-bill-wave"></i>
                     <div class="stat-content">
-                        <div class="stat-value">85,400 ر.س</div>
+                        <div class="stat-value" id="stat-total-revenue">0 ر.س</div>
                         <div class="stat-label">إجمالي الإيرادات</div>
-                        <span class="stat-change positive">+18% هذا الشهر</span>
                     </div>
                 </div>
                 
                 <div class="stat-card warning">
                     <i class="stat-icon fas fa-users"></i>
                     <div class="stat-content">
-                        <div class="stat-value">342</div>
-                        <div class="stat-label">عميل مسجل</div>
-                        <span class="stat-change positive">+24 هذا الأسبوع</span>
-                    </div>
-                </div>
-                
-                <div class="stat-card dark">
-                    <i class="stat-icon fas fa-star"></i>
-                    <div class="stat-content">
-                        <div class="stat-value">4.8</div>
-                        <div class="stat-label">متوسط التقييم</div>
-                        <span class="stat-change positive">+0.2 هذا الشهر</span>
+                        <div class="stat-value" id="stat-total-customers">0</div>
+                        <div class="stat-label">عدد العملاء</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Charts Row -->
-            <div class="dashboard-grid" data-aos="fade-up" data-aos-delay="200">
-                <!-- Revenue Chart -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">الإيرادات الشهرية</h3>
-                        <select class="form-control" style="width: auto;">
-                            <option>آخر 30 يوم</option>
-                            <option>آخر 90 يوم</option>
-                            <option>هذه السنة</option>
-                        </select>
-                    </div>
-                    <div class="chart-container">
-                        <canvas id="revenueChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Bookings Chart -->
-                <div class="card">
-                    <div class="card-header">
-                        <h3 class="card-title">الحجوزات حسب النوع</h3>
-                    </div>
-                    <div class="chart-container">
-                        <canvas id="bookingsChart"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Recent Bookings -->
-            <div class="card" data-aos="fade-up" data-aos-delay="300">
+            <!-- Recent Activity -->
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
                 <div class="card-header">
                     <h3 class="card-title">أحدث الحجوزات</h3>
-                    <a href="#bookings" class="btn btn-outline">عرض الكل</a>
+                    <a href="#" onclick="showSection('bookings'); return false;" class="btn btn-outline" style="font-size: 12px; padding: 8px 15px;">عرض الكل</a>
                 </div>
                 <div class="table-container">
                     <table class="data-table">
@@ -1334,162 +891,104 @@
                                 <th>رقم الحجز</th>
                                 <th>العميل</th>
                                 <th>الملعب</th>
-                                <th>التاريخ</th>
                                 <th>الوقت</th>
                                 <th>المبلغ</th>
                                 <th>الحالة</th>
-                                <th>الإجراءات</th>
                             </tr>
                         </thead>
                         <tbody id="recentBookingsTable">
-                            <!-- سيتم ملؤها جافاسكريبت -->
+                            <!-- Populated via JS -->
                         </tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        <!-- Booking System Section -->
-        <section id="booking" class="booking-section" style="display: none;">
+        <!-- Booking Wizard Section -->
+        <section id="booking" class="booking-section hidden">
             <div class="booking-wizard">
                 <div class="wizard-header">
-                    <h2><i class="fas fa-calendar-plus"></i> حجز جديد</h2>
-                    <p>اختر التاريخ، الوقت، الملعب، وأدخل بيانات الحجز</p>
+                    <h2>حجز ملعب جديد</h2>
+                    <p>اتبع الخطوات لإتمام عملية الحجز</p>
                     
                     <div class="wizard-steps">
                         <div class="wizard-step active" data-step="1">1</div>
                         <div class="wizard-step" data-step="2">2</div>
                         <div class="wizard-step" data-step="3">3</div>
                         <div class="wizard-step" data-step="4">4</div>
-                        <div class="wizard-step" data-step="5">5</div>
                     </div>
                 </div>
 
                 <div class="wizard-content">
-                    <!-- Step 1: Select Date -->
+                    <!-- Step 1: Date -->
                     <div class="wizard-step-content active" data-step="1">
-                        <h3><i class="fas fa-calendar-alt"></i> اختر التاريخ</h3>
+                        <h3 class="mb-2"><i class="fas fa-calendar-alt text-primary"></i> اختر التاريخ</h3>
                         <div id="bookingCalendar"></div>
-                        <div class="wizard-actions">
-                            <button class="btn btn-primary next-step" data-next="2">التالي</button>
+                        <div class="text-center mt-2">
+                            <button class="btn btn-primary" onclick="nextStep(2)">التالي: اختيار الوقت</button>
                         </div>
                     </div>
 
-                    <!-- Step 2: Select Time -->
+                    <!-- Step 2: Time -->
                     <div class="wizard-step-content" data-step="2">
-                        <h3><i class="fas fa-clock"></i> اختر الوقت</h3>
-                        <p>التاريخ المحدد: <span id="selectedDateText">اليوم</span></p>
+                        <h3 class="mb-2"><i class="fas fa-clock text-primary"></i> اختر الوقت</h3>
+                        <p class="mb-2 text-gray">التاريخ المحدد: <span id="selectedDateText" class="text-primary font-bold"></span></p>
                         
                         <div class="time-slots-grid" id="timeSlots">
-                            <!-- سيتم ملؤها جافاسكريبت -->
+                            <!-- Generated via JS -->
                         </div>
                         
-                        <div class="wizard-actions">
-                            <button class="btn btn-outline prev-step" data-prev="1">السابق</button>
-                            <button class="btn btn-primary next-step" data-next="3">التالي</button>
+                        <div class="d-flex justify-between mt-2">
+                            <button class="btn btn-outline" onclick="prevStep(1)">السابق</button>
+                            <button class="btn btn-primary" onclick="nextStep(3)">التالي: اختيار الملعب</button>
                         </div>
                     </div>
 
-                    <!-- Step 3: Select Court -->
+                    <!-- Step 3: Court -->
                     <div class="wizard-step-content" data-step="3">
-                        <h3><i class="fas fa-map-marker-alt"></i> اختر الملعب</h3>
+                        <h3 class="mb-2"><i class="fas fa-map-marker-alt text-primary"></i> اختر الملعب</h3>
                         
                         <div class="courts-grid" id="courtsSelection">
-                            <!-- سيتم ملؤها جافاسكريبت -->
+                            <!-- Generated via JS -->
                         </div>
                         
-                        <div class="wizard-actions">
-                            <button class="btn btn-outline prev-step" data-prev="2">السابق</button>
-                            <button class="btn btn-primary next-step" data-next="4">التالي</button>
+                        <div class="d-flex justify-between mt-2">
+                            <button class="btn btn-outline" onclick="prevStep(2)">السابق</button>
+                            <button class="btn btn-primary" onclick="nextStep(4)">التالي: تأكيد البيانات</button>
                         </div>
                     </div>
 
-                    <!-- Step 4: Customer Details -->
+                    <!-- Step 4: Details & Confirm -->
                     <div class="wizard-step-content" data-step="4">
-                        <h3><i class="fas fa-user"></i> بيانات العميل</h3>
+                        <h3 class="mb-2"><i class="fas fa-check-circle text-primary"></i> البيانات والتأكيد</h3>
                         
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="customerName"><i class="fas fa-user"></i> اسم العميل</label>
-                                <input type="text" id="customerName" class="form-control" placeholder="أدخل اسم العميل">
+                        <div class="row" style="display: flex; gap: 20px; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 300px;">
+                                <div class="card" style="background: #f8f9fa; border: none; box-shadow: none;">
+                                    <h5 class="mb-2">ملخص الحجز</h5>
+                                    <div class="d-flex justify-between mb-2"><span>الملعب:</span> <strong id="summaryCourt">-</strong></div>
+                                    <div class="d-flex justify-between mb-2"><span>التاريخ:</span> <strong id="summaryDate">-</strong></div>
+                                    <div class="d-flex justify-between mb-2"><span>الوقت:</span> <strong id="summaryTime">-</strong></div>
+                                    <div class="d-flex justify-between mb-2"><span>المجموع:</span> <strong id="summaryPrice" style="color: var(--primary); font-size: 18px;">0 ر.س</strong></div>
+                                </div>
                             </div>
                             
-                            <div class="form-group">
-                                <label for="customerPhone"><i class="fas fa-phone"></i> رقم الهاتف</label>
-                                <input type="tel" id="customerPhone" class="form-control" placeholder="05XXXXXXXX">
+                            <div style="flex: 1; min-width: 300px;">
+                                <div class="form-group">
+                                    <label class="form-label">اسم العميل</label>
+                                    <input type="text" id="customerName" class="form-control" placeholder="الاسم الكامل">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">رقم الهاتف</label>
+                                    <input type="tel" id="customerPhone" class="form-control" placeholder="05XXXXXXXX">
+                                </div>
                             </div>
                         </div>
                         
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="playerCount"><i class="fas fa-users"></i> عدد اللاعبين</label>
-                                <select id="playerCount" class="form-control">
-                                    <option value="5">5 لاعبين</option>
-                                    <option value="7" selected>7 لاعبين</option>
-                                    <option value="11">11 لاعب</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="bookingDuration"><i class="fas fa-clock"></i> المدة</label>
-                                <select id="bookingDuration" class="form-control">
-                                    <option value="1">ساعة واحدة</option>
-                                    <option value="2" selected>ساعتين</option>
-                                    <option value="3">ثلاث ساعات</option>
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div class="wizard-actions">
-                            <button class="btn btn-outline prev-step" data-prev="3">السابق</button>
-                            <button class="btn btn-primary next-step" data-next="5">التالي</button>
-                        </div>
-                    </div>
-
-                    <!-- Step 5: Confirmation -->
-                    <div class="wizard-step-content" data-step="5">
-                        <h3><i class="fas fa-check-circle"></i> تأكيد الحجز</h3>
-                        
-                        <div class="booking-summary">
-                            <div class="summary-item">
-                                <span>التاريخ:</span>
-                                <span id="summaryDate">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span>الوقت:</span>
-                                <span id="summaryTime">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span>الملعب:</span>
-                                <span id="summaryCourt">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span>المدة:</span>
-                                <span id="summaryDuration">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span>عدد اللاعبين:</span>
-                                <span id="summaryPlayers">-</span>
-                            </div>
-                            <div class="summary-item">
-                                <span>السعر:</span>
-                                <span id="summaryPrice">- ر.س</span>
-                            </div>
-                            <div class="summary-item total">
-                                <span>الإجمالي:</span>
-                                <span id="summaryTotal">- ر.س</span>
-                            </div>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="bookingNotes"><i class="fas fa-sticky-note"></i> ملاحظات إضافية</label>
-                            <textarea id="bookingNotes" class="form-control" rows="3" placeholder="أي ملاحظات خاصة بالحجز..."></textarea>
-                        </div>
-                        
-                        <div class="wizard-actions">
-                            <button class="btn btn-outline prev-step" data-prev="4">السابق</button>
-                            <button class="btn btn-primary" id="confirmBookingBtn">
-                                <i class="fas fa-check-circle"></i> تأكيد الحجز والدفع
+                        <div class="d-flex justify-between mt-2">
+                            <button class="btn btn-outline" onclick="prevStep(3)">السابق</button>
+                            <button class="btn btn-success" onclick="confirmBooking()">
+                                <i class="fas fa-check"></i> تأكيد الحجز
                             </button>
                         </div>
                     </div>
@@ -1498,1637 +997,544 @@
         </section>
 
         <!-- Bookings Management Section -->
-        <section id="bookings" class="bookings-section" style="display: none;">
+        <section id="bookings" class="bookings-section hidden">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title"><i class="fas fa-list"></i> إدارة الحجوزات</h2>
-                    <div class="header-actions">
-                        <button class="btn btn-primary" onclick="openNewBooking()">
-                            <i class="fas fa-plus"></i> حجز جديد
-                        </button>
-                        <button class="btn btn-outline">
-                            <i class="fas fa-download"></i> تصدير
-                        </button>
-                        <button class="btn btn-outline">
-                            <i class="fas fa-filter"></i> تصفية
-                        </button>
+                    <h2 class="card-title">سجل الحجوزات</h2>
+                    <div>
+                        <button class="btn btn-outline" onclick="exportBookings()"><i class="fas fa-download"></i> تصدير</button>
+                        <button class="btn btn-primary" onclick="showSection('booking')"><i class="fas fa-plus"></i> حجز جديد</button>
                     </div>
                 </div>
-
-                <div class="filters-row">
-                    <div class="filter-group">
-                        <label>الحالة:</label>
-                        <select class="form-control" id="statusFilter">
-                            <option value="all">جميع الحالات</option>
-                            <option value="confirmed">مؤكد</option>
-                            <option value="pending">قيد الانتظار</option>
-                            <option value="cancelled">ملغي</option>
-                            <option value="completed">منتهي</option>
-                        </select>
-                    </div>
-                    
-                    <div class="filter-group">
-                        <label>من:</label>
-                        <input type="date" class="form-control" id="dateFrom">
-                    </div>
-                    
-                    <div class="filter-group">
-                        <label>إلى:</label>
-                        <input type="date" class="form-control" id="dateTo">
-                    </div>
-                    
-                    <div class="filter-group">
-                        <label>البحث:</label>
-                        <input type="text" class="form-control" id="searchBookings" placeholder="ابحث بالاسم أو رقم الحجز...">
-                    </div>
+                
+                <div class="form-group d-flex gap-2">
+                    <input type="text" id="searchBookingsInput" class="form-control" placeholder="بحث باسم العميل أو رقم الحجز..." onkeyup="filterBookings()">
                 </div>
 
                 <div class="table-container">
                     <table class="data-table">
                         <thead>
                             <tr>
-                                <th><input type="checkbox" id="selectAll"></th>
-                                <th>رقم الحجز</th>
+                                <th>#</th>
                                 <th>العميل</th>
                                 <th>التليفون</th>
                                 <th>الملعب</th>
-                                <th>التاريخ</th>
-                                <th>الوقت</th>
-                                <th>المدة</th>
-                                <th>المبلغ</th>
+                                <th>التاريخ والوقت</th>
+                                <th>السعر</th>
                                 <th>الحالة</th>
-                                <th>الإجراءات</th>
+                                <th>إجراءات</th>
                             </tr>
                         </thead>
                         <tbody id="bookingsTable">
-                            <!-- سيتم ملؤها جافاسكريبت -->
+                            <!-- Populated via JS -->
                         </tbody>
                     </table>
                 </div>
-
-                <div class="table-footer">
-                    <div class="table-info">
-                        عرض <span id="currentCount">0</span> من <span id="totalCount">0</span> حجز
-                    </div>
-                    <div class="pagination" id="bookingsPagination">
-                        <!-- سيتم ملؤها جافاسكريبت -->
-                    </div>
-                </div>
             </div>
         </section>
 
-        <!-- Courts Management Section -->
-        <section id="courts" class="courts-section" style="display: none;">
+        <!-- Courts Section -->
+        <section id="courts" class="courts-section hidden">
             <div class="card">
                 <div class="card-header">
-                    <h2 class="card-title"><i class="fas fa-map-marker-alt"></i> إدارة الملاعب</h2>
+                    <h2 class="card-title">إدارة الملاعب</h2>
                     <button class="btn btn-primary" onclick="openCourtModal()">
-                        <i class="fas fa-plus"></i> إضافة ملعب جديد
+                        <i class="fas fa-plus"></i> إضافة ملعب
                     </button>
                 </div>
-
                 <div class="courts-grid" id="courtsGrid">
-                    <!-- سيتم ملؤها جافاسكريبت -->
+                    <!-- Populated via JS -->
                 </div>
             </div>
         </section>
 
-        <!-- Reports Section -->
-        <section id="reports" class="reports-section" style="display: none;">
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title"><i class="fas fa-chart-bar"></i> التقارير والإحصائيات</h2>
-                    <div class="report-period">
-                        <select class="form-control" id="reportPeriod">
-                            <option value="today">اليوم</option>
-                            <option value="week">هذا الأسبوع</option>
-                            <option value="month" selected>هذا الشهر</option>
-                            <option value="quarter">هذا الربع</option>
-                            <option value="year">هذه السنة</option>
-                            <option value="custom">مخصص</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="reports-dashboard">
-                    <div class="report-cards">
-                        <div class="report-card">
-                            <h4>إجمالي الحجوزات</h4>
-                            <div class="report-value">156</div>
-                            <div class="report-change positive">+12% عن الشهر الماضي</div>
-                        </div>
-                        
-                        <div class="report-card">
-                            <h4>إجمالي الإيرادات</h4>
-                            <div class="report-value">85,400 ر.س</div>
-                            <div class="report-change positive">+18% عن الشهر الماضي</div>
-                        </div>
-                        
-                        <div class="report-card">
-                            <h4>متوسط قيمة الحجز</h4>
-                            <div class="report-value">547 ر.س</div>
-                            <div class="report-change positive">+5% عن الشهر الماضي</div>
-                        </div>
-                        
-                        <div class="report-card">
-                            <h4>نسبة الإشغال</h4>
-                            <div class="report-value">78%</div>
-                            <div class="report-change positive">+8% عن الشهر الماضي</div>
-                        </div>
-                    </div>
-
-                    <div class="report-charts">
-                        <div class="chart-card">
-                            <h4>الإيرادات الشهرية</h4>
-                            <div class="chart-container">
-                                <canvas id="monthlyRevenueChart"></canvas>
-                            </div>
-                        </div>
-                        
-                        <div class="chart-card">
-                            <h4>توزيع الحجوزات</h4>
-                            <div class="chart-container">
-                                <canvas id="bookingsDistributionChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="report-table">
-                        <h4>أفضل الملاعب أداءً</h4>
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>الملعب</th>
-                                    <th>عدد الحجوزات</th>
-                                    <th>الإيرادات</th>
-                                    <th>نسبة الإشغال</th>
-                                    <th>متوسط التقييم</th>
-                                </tr>
-                            </thead>
-                            <tbody id="topCourtsTable">
-                                <!-- سيتم ملؤها جافاسكريبت -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Customers Section -->
-        <section id="customers" class="customers-section" style="display: none;">
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title"><i class="fas fa-users"></i> إدارة العملاء</h2>
-                    <button class="btn btn-primary" onclick="openCustomerModal()">
-                        <i class="fas fa-user-plus"></i> إضافة عميل جديد
-                    </button>
-                </div>
-
-                <div class="customers-filters">
-                    <input type="text" class="form-control" placeholder="ابحث عن عميل..." id="searchCustomers">
-                    <select class="form-control" id="customerTypeFilter">
-                        <option value="all">جميع العملاء</option>
-                        <option value="regular">دائم</option>
-                        <option value="vip">VIP</option>
-                        <option value="new">جديد</option>
-                    </select>
-                </div>
-
-                <div class="customers-grid" id="customersGrid">
-                    <!-- سيتم ملؤها جافاسكريبت -->
-                </div>
-            </div>
-        </section>
-
-        <!-- Settings Section -->
-        <section id="settings" class="settings-section" style="display: none;">
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="card-title"><i class="fas fa-cog"></i> الإعدادات</h2>
-                </div>
-
-                <div class="settings-tabs">
-                    <div class="tab-nav">
-                        <button class="tab-btn active" data-tab="general">عام</button>
-                        <button class="tab-btn" data-tab="booking">الحجوزات</button>
-                        <button class="tab-btn" data-tab="payment">الدفع</button>
-                        <button class="tab-btn" data-tab="notifications">الإشعارات</button>
-                        <button class="tab-btn" data-tab="users">المستخدمين</button>
-                        <button class="tab-btn" data-tab="backup">النسخ الاحتياطي</button>
-                    </div>
-
-                    <div class="tab-content">
-                        <!-- General Settings -->
-                        <div class="tab-pane active" data-tab="general">
-                            <form id="generalSettingsForm">
-                                <div class="form-group">
-                                    <label>اسم المؤسسة</label>
-                                    <input type="text" class="form-control" value="ملاعب السلام" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label>البريد الإلكتروني</label>
-                                    <input type="email" class="form-control" value="info@alsalam.com" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label>رقم الهاتف</label>
-                                    <input type="tel" class="form-control" value="0501234567" required>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label>العنوان</label>
-                                    <textarea class="form-control" rows="3">شارع الملك فهد، الرياض</textarea>
-                                </div>
-                                
-                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
-                            </form>
-                        </div>
-
-                        <!-- Booking Settings -->
-                        <div class="tab-pane" data-tab="booking">
-                            <form id="bookingSettingsForm">
-                                <div class="form-group">
-                                    <label>أوقات العمل</label>
-                                    <div class="time-range">
-                                        <input type="time" class="form-control" value="08:00">
-                                        <span>إلى</span>
-                                        <input type="time" class="form-control" value="23:00">
-                                    </div>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label>مدة الحجز القصوى</label>
-                                    <select class="form-control">
-                                        <option value="1">ساعة واحدة</option>
-                                        <option value="2" selected>ساعتين</option>
-                                        <option value="3">ثلاث ساعات</option>
-                                        <option value="4">أربع ساعات</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label>فترة الإلغاء المسموح بها</label>
-                                    <select class="form-control">
-                                        <option value="1">ساعة واحدة قبل الحجز</option>
-                                        <option value="2">ساعتين قبل الحجز</option>
-                                        <option value="3" selected>ثلاث ساعات قبل الحجز</option>
-                                        <option value="6">ست ساعات قبل الحجز</option>
-                                        <option value="12">12 ساعة قبل الحجز</option>
-                                        <option value="24">يوم كامل قبل الحجز</option>
-                                    </select>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label>نسبة العربون المطلوبة</label>
-                                    <input type="number" class="form-control" value="50" min="0" max="100" step="5">
-                                    <small>نسبة مئوية من إجمالي المبلغ</small>
-                                </div>
-                                
-                                <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
     </main>
 
     <!-- Notification Container -->
-    <div class="notification-container" id="notificationContainer">
-        <!-- Notifications will be added here dynamically -->
-    </div>
+    <div class="notification-container" id="notificationContainer"></div>
 
-    <!-- Court Modal -->
+    <!-- Add/Edit Court Modal -->
     <div class="modal" id="courtModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3><i class="fas fa-map-marker-alt"></i> إضافة / تعديل ملعب</h3>
+                <h3 id="courtModalTitle">إضافة ملعب جديد</h3>
                 <button class="modal-close" onclick="closeCourtModal()">&times;</button>
             </div>
             <div class="modal-body">
                 <form id="courtForm">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>اسم الملعب</label>
-                            <input type="text" class="form-control" id="courtName" required>
-                        </div>
-                        <div class="form-group">
-                            <label>النوع</label>
-                            <select class="form-control" id="courtType" required>
+                    <input type="hidden" id="courtId">
+                    <div class="form-group">
+                        <label class="form-label">اسم الملعب</label>
+                        <input type="text" id="courtName" class="form-control" required>
+                    </div>
+                    <div class="row d-flex gap-2">
+                        <div class="form-group" style="flex:1">
+                            <label class="form-label">النوع</label>
+                            <select id="courtType" class="form-control">
                                 <option value="football">كرة قدم</option>
                                 <option value="basketball">كرة سلة</option>
                                 <option value="tennis">تنس</option>
-                                <option value="gym">قاعة رياضية</option>
                             </select>
                         </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>السعة (لاعبين)</label>
-                            <input type="number" class="form-control" id="courtCapacity" min="1" max="50" required>
-                        </div>
-                        <div class="form-group">
-                            <label>السعر/ساعة (ر.س)</label>
-                            <input type="number" class="form-control" id="courtPrice" min="0" step="10" required>
+                        <div class="form-group" style="flex:1">
+                            <label class="form-label">السعر/ساعة</label>
+                            <input type="number" id="courtPrice" class="form-control" required>
                         </div>
                     </div>
-                    
                     <div class="form-group">
-                        <label>الوصف</label>
-                        <textarea class="form-control" id="courtDescription" rows="3"></textarea>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>المميزات</label>
-                        <div class="features-grid">
-                            <label><input type="checkbox" name="features" value="lights"> إضاءة LED</label>
-                            <label><input type="checkbox" name="features" value="ac"> تكييف</label>
-                            <label><input type="checkbox" name="features" value="showers"> حمامات</label>
-                            <label><input type="checkbox" name="features" value="lockers"> خزائن</label>
-                            <label><input type="checkbox" name="features" value="parking"> موقف سيارات</label>
-                            <label><input type="checkbox" name="features" value="cafeteria"> كافيتريا</label>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>حالة الملعب</label>
-                        <select class="form-control" id="courtStatus" required>
+                        <label class="form-label">الحالة</label>
+                        <select id="courtStatus" class="form-control">
                             <option value="active">نشط</option>
                             <option value="maintenance">صيانة</option>
-                            <option value="inactive">غير نشط</option>
                         </select>
                     </div>
-                    
-                    <div class="modal-actions">
-                        <button type="button" class="btn btn-outline" onclick="closeCourtModal()">إلغاء</button>
-                        <button type="submit" class="btn btn-primary">حفظ</button>
-                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">حفظ</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- Customer Modal -->
-    <div class="modal" id="customerModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i class="fas fa-user-plus"></i> إضافة / تعديل عميل</h3>
-                <button class="modal-close" onclick="closeCustomerModal()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <form id="customerForm">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>الاسم الكامل</label>
-                            <input type="text" class="form-control" id="customerNameInput" required>
-                        </div>
-                        <div class="form-group">
-                            <label>رقم الهاتف</label>
-                            <input type="tel" class="form-control" id="customerPhoneInput" required>
-                        </div>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label>البريد الإلكتروني</label>
-                            <input type="email" class="form-control" id="customerEmail">
-                        </div>
-                        <div class="form-group">
-                            <label>نوع العميل</label>
-                            <select class="form-control" id="customerType">
-                                <option value="regular">عادي</option>
-                                <option value="vip">VIP</option>
-                                <option value="corporate">شركة</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>ملاحظات</label>
-                        <textarea class="form-control" id="customerNotes" rows="3"></textarea>
-                    </div>
-                    
-                    <div class="modal-actions">
-                        <button type="button" class="btn btn-outline" onclick="closeCustomerModal()">إلغاء</button>
-                        <button type="submit" class="btn btn-primary">حفظ</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Booking Details Modal -->
-    <div class="modal" id="bookingDetailsModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i class="fas fa-receipt"></i> تفاصيل الحجز</h3>
-                <button class="modal-close" onclick="closeBookingDetailsModal()">&times;</button>
-            </div>
-            <div class="modal-body" id="bookingDetailsContent">
-                <!-- سيتم ملؤها جافاسكريبت -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Payment Modal -->
-    <div class="modal" id="paymentModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i class="fas fa-credit-card"></i> الدفع</h3>
-                <button class="modal-close" onclick="closePaymentModal()">&times;</button>
-            </div>
-            <div class="modal-body">
-                <div class="payment-summary">
-                    <h4>ملخص الدفع</h4>
-                    <div class="summary-item">
-                        <span>المبلغ الإجمالي:</span>
-                        <span id="paymentTotal">0 ر.س</span>
-                    </div>
-                    <div class="summary-item">
-                        <span>العربون المطلوب (50%):</span>
-                        <span id="paymentDeposit">0 ر.س</span>
-                    </div>
-                </div>
-                
-                <div class="payment-methods">
-                    <h4>اختر طريقة الدفع</h4>
-                    <div class="methods-grid">
-                        <label class="method-card active">
-                            <input type="radio" name="paymentMethod" value="cash" checked>
-                            <i class="fas fa-money-bill-wave"></i>
-                            <span>نقدي</span>
-                        </label>
-                        
-                        <label class="method-card">
-                            <input type="radio" name="paymentMethod" value="card">
-                            <i class="fas fa-credit-card"></i>
-                            <span>بطاقة ائتمان</span>
-                        </label>
-                        
-                        <label class="method-card">
-                            <input type="radio" name="paymentMethod" value="mada">
-                            <i class="fas fa-university"></i>
-                            <span>مدى</span>
-                        </label>
-                        
-                        <label class="method-card">
-                            <input type="radio" name="paymentMethod" value="transfer">
-                            <i class="fas fa-exchange-alt"></i>
-                            <span>تحويل بنكي</span>
-                        </label>
-                    </div>
-                </div>
-                
-                <div class="payment-actions">
-                    <button class="btn btn-outline" onclick="closePaymentModal()">إلغاء</button>
-                    <button class="btn btn-primary" onclick="processPayment()">
-                        <i class="fas fa-check-circle"></i> تأكيد الدفع
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Loading Overlay -->
-    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
-        <div class="loading-content">
-            <div class="loader"></div>
-            <p>جاري التحميل...</p>
-        </div>
-    </div>
-
-    <!-- JavaScript Libraries -->
+    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment-with-locales.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.5.0/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/locale/ar-sa.js"></script>
 
     <script>
-        // ===== تهيئة التطبيق =====
-        document.addEventListener('DOMContentLoaded', function() {
-            initApp();
-        });
-
-        // ===== البيانات =====
-        let appData = {
+        // --- State Management ---
+        const defaultData = {
             bookings: [],
-            courts: [],
-            customers: [],
-            settings: {},
-            currentUser: {
-                id: 1,
-                name: "أحمد محمد",
-                role: "admin",
-                avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=admin"
-            }
+            courts: [
+                { id: 1, name: "ملعب السلام الرئيسي", type: "football", price: 150, status: "active", image: "https://picsum.photos/seed/court1/400/200" },
+                { id: 2, name: "ملعب النجوم", type: "football", price: 120, status: "active", image: "https://picsum.photos/seed/court2/400/200" },
+                { id: 3, name: "ملعب الصالات", type: "basketball", price: 100, status: "active", image: "https://picsum.photos/seed/court3/400/200" }
+            ],
+            customers: []
         };
 
-        // ===== تهيئة التطبيق الرئيسية =====
-        async function initApp() {
-            try {
-                showLoading();
-                
-                // تهيئة المكتبات
-                AOS.init({
-                    duration: 1000,
-                    once: true
-                });
-                
-                initParticles();
-                initFullCalendar();
-                loadSampleData();
-                setupEventListeners();
-                initCharts();
-                updateDashboard();
-                
-                setTimeout(() => {
-                    hideLoading();
-                    showNotification('تم تحميل النظام بنجاح!', 'success');
-                }, 1500);
-                
-            } catch (error) {
-                console.error('Error initializing app:', error);
-                showNotification('حدث خطأ في تحميل النظام', 'error');
-            }
-        }
-
-        // ===== تهيئة الجسيمات =====
-        function initParticles() {
-            particlesJS('particles-js', {
-                particles: {
-                    number: { value: 80, density: { enable: true, value_area: 800 } },
-                    color: { value: "#2E86C1" },
-                    shape: { type: "circle" },
-                    opacity: { value: 0.3, random: true },
-                    size: { value: 3, random: true },
-                    line_linked: { enable: true, distance: 150, color: "#2E86C1", opacity: 0.2, width: 1 },
-                    move: { enable: true, speed: 2, direction: "none", random: true }
-                }
-            });
-        }
-
-        // ===== تهيئة التقويم =====
-        function initFullCalendar() {
-            const calendarEl = document.getElementById('bookingCalendar');
-            if (!calendarEl) return;
-
-            const calendar = new FullCalendar.Calendar(calendarEl, {
-                locale: 'ar',
-                direction: 'rtl',
-                initialView: 'dayGridMonth',
-                headerToolbar: {
-                    right: 'today prev,next',
-                    center: 'title',
-                    left: 'dayGridMonth,timeGridWeek,timeGridDay'
-                },
-                events: generateCalendarEvents(),
-                dateClick: function(info) {
-                    handleDateSelect(info.dateStr);
-                },
-                eventClick: function(info) {
-                    showBookingDetails(info.event.id);
-                }
-            });
-            
-            calendar.render();
-            window.calendar = calendar;
-        }
-
-        // ===== تحميل بيانات تجريبية =====
-        function loadSampleData() {
-            // بيانات الملاعب
-            appData.courts = [
-                {
-                    id: 1,
-                    name: "ملعب السلام الرئيسي",
-                    type: "football",
-                    capacity: 22,
-                    price: 200,
-                    features: ["lights", "ac", "showers", "lockers", "parking"],
-                    status: "active",
-                    rating: 4.8,
-                    bookings: 45
-                },
-                {
-                    id: 2,
-                    name: "ملعب النجوم",
-                    type: "football",
-                    capacity: 14,
-                    price: 150,
-                    features: ["lights", "ac", "parking"],
-                    status: "active",
-                    rating: 4.5,
-                    bookings: 38
-                },
-                {
-                    id: 3,
-                    name: "ملعب الشباب",
-                    type: "football",
-                    capacity: 10,
-                    price: 100,
-                    features: ["lights"],
-                    status: "active",
-                    rating: 4.2,
-                    bookings: 32
-                },
-                {
-                    id: 4,
-                    name: "ملعب السلة",
-                    type: "basketball",
-                    capacity: 10,
-                    price: 120,
-                    features: ["lights", "ac", "lockers"],
-                    status: "maintenance",
-                    rating: 4.6,
-                    bookings: 28
-                },
-                {
-                    id: 5,
-                    name: "ملعب التنس",
-                    type: "tennis",
-                    capacity: 4,
-                    price: 80,
-                    features: ["lights", "ac"],
-                    status: "active",
-                    rating: 4.7,
-                    bookings: 25
-                }
-            ];
-
-            // بيانات الحجوزات
-            appData.bookings = [
-                {
-                    id: "SAL-2024-001",
-                    customerId: 1,
-                    customerName: "محمد أحمد",
-                    customerPhone: "0501234567",
-                    courtId: 1,
-                    courtName: "ملعب السلام الرئيسي",
-                    date: "2024-12-15",
-                    time: "16:00 - 18:00",
-                    duration: 2,
-                    players: 14,
-                    price: 400,
-                    status: "confirmed",
-                    payment: {
-                        method: "cash",
-                        deposit: 200,
-                        total: 400,
-                        status: "paid"
-                    },
-                    createdAt: "2024-12-14T10:30:00"
-                },
-                {
-                    id: "SAL-2024-002",
-                    customerId: 2,
-                    customerName: "علي حسن",
-                    customerPhone: "0507654321",
-                    courtId: 2,
-                    courtName: "ملعب النجوم",
-                    date: "2024-12-15",
-                    time: "19:00 - 20:00",
-                    duration: 1,
-                    players: 7,
-                    price: 150,
-                    status: "pending",
-                    payment: {
-                        method: "card",
-                        deposit: 75,
-                        total: 150,
-                        status: "pending"
-                    },
-                    createdAt: "2024-12-14T14:20:00"
-                },
-                {
-                    id: "SAL-2024-003",
-                    customerId: 3,
-                    customerName: "سعيد كريم",
-                    customerPhone: "0509876543",
-                    courtId: 3,
-                    courtName: "ملعب الشباب",
-                    date: "2024-12-16",
-                    time: "14:00 - 16:00",
-                    duration: 2,
-                    players: 10,
-                    price: 200,
-                    status: "confirmed",
-                    payment: {
-                        method: "mada",
-                        deposit: 100,
-                        total: 200,
-                        status: "paid"
-                    },
-                    createdAt: "2024-12-13T09:15:00"
-                },
-                {
-                    id: "SAL-2024-004",
-                    customerId: 4,
-                    customerName: "خالد سعد",
-                    customerPhone: "0501122334",
-                    courtId: 5,
-                    courtName: "ملعب التنس",
-                    date: "2024-12-16",
-                    time: "17:00 - 18:00",
-                    duration: 1,
-                    players: 2,
-                    price: 80,
-                    status: "cancelled",
-                    payment: {
-                        method: "cash",
-                        deposit: 40,
-                        total: 80,
-                        status: "refunded"
-                    },
-                    createdAt: "2024-12-12T11:45:00"
-                },
-                {
-                    id: "SAL-2024-005",
-                    customerId: 5,
-                    customerName: "ناصر عمر",
-                    customerPhone: "0505566778",
-                    courtId: 1,
-                    courtName: "ملعب السلام الرئيسي",
-                    date: "2024-12-17",
-                    time: "20:00 - 22:00",
-                    duration: 2,
-                    players: 18,
-                    price: 400,
-                    status: "confirmed",
-                    payment: {
-                        method: "transfer",
-                        deposit: 200,
-                        total: 400,
-                        status: "paid"
-                    },
-                    createdAt: "2024-12-11T16:30:00"
-                }
-            ];
-
-            // بيانات العملاء
-            appData.customers = [
-                {
-                    id: 1,
-                    name: "محمد أحمد",
-                    phone: "0501234567",
-                    email: "mohamed@example.com",
-                    type: "vip",
-                    bookings: 12,
-                    totalSpent: 4800,
-                    lastVisit: "2024-12-14"
-                },
-                {
-                    id: 2,
-                    name: "علي حسن",
-                    phone: "0507654321",
-                    email: "ali@example.com",
-                    type: "regular",
-                    bookings: 8,
-                    totalSpent: 1200,
-                    lastVisit: "2024-12-14"
-                },
-                {
-                    id: 3,
-                    name: "سعيد كريم",
-                    phone: "0509876543",
-                    email: "saeed@example.com",
-                    type: "regular",
-                    bookings: 6,
-                    totalSpent: 900,
-                    lastVisit: "2024-12-13"
-                },
-                {
-                    id: 4,
-                    name: "خالد سعد",
-                    phone: "0501122334",
-                    email: "khaled@example.com",
-                    type: "corporate",
-                    bookings: 15,
-                    totalSpent: 3500,
-                    lastVisit: "2024-12-12"
-                },
-                {
-                    id: 5,
-                    name: "ناصر عمر",
-                    phone: "0505566778",
-                    email: "nasser@example.com",
-                    type: "vip",
-                    bookings: 20,
-                    totalSpent: 8000,
-                    lastVisit: "2024-12-11"
-                }
-            ];
-
-            // حفظ في localStorage
-            localStorage.setItem('sportsComplexData', JSON.stringify(appData));
-        }
-
-        // ===== إعداد مستمعي الأحداث =====
-        function setupEventListeners() {
-            // التنقل بين الأقسام
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const sectionId = this.getAttribute('href').substring(1);
-                    showSection(sectionId);
-                    
-                    // تحديث التبويب النشط
-                    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-                    this.classList.add('active');
-                });
-            });
-
-            // تبديل الشريط الجانبي
-            document.getElementById('sidebarToggle').addEventListener('click', toggleSidebar);
-
-            // أزرار التنقل
-            document.getElementById('searchBtn').addEventListener('click', openSearch);
-            document.getElementById('notificationBtn').addEventListener('click', openNotifications);
-            document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
-
-            // التنقل في خطوات الحجز
-            document.querySelectorAll('.next-step').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const nextStep = this.getAttribute('data-next');
-                    goToStep(nextStep);
-                });
-            });
-
-            document.querySelectorAll('.prev-step').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const prevStep = this.getAttribute('data-prev');
-                    goToStep(prevStep);
-                });
-            });
-
-            // تأكيد الحجز
-            document.getElementById('confirmBookingBtn').addEventListener('click', confirmBooking);
-
-            // الفلاتر
-            document.getElementById('statusFilter').addEventListener('change', filterBookings);
-            document.getElementById('searchBookings').addEventListener('input', filterBookings);
-
-            // البحث عن العملاء
-            document.getElementById('searchCustomers').addEventListener('input', filterCustomers);
-
-            // تغيير تبويبات الإعدادات
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const tabId = this.getAttribute('data-tab');
-                    showSettingsTab(tabId);
-                });
-            });
-
-            // النماذج
-            document.getElementById('courtForm').addEventListener('submit', saveCourt);
-            document.getElementById('customerForm').addEventListener('submit', saveCustomer);
-
-            // تحديث شريط التمرير
-            window.addEventListener('scroll', handleScroll);
-
-            // إغلاق المودالات بالنقر خارجها
-            document.querySelectorAll('.modal').forEach(modal => {
-                modal.addEventListener('click', function(e) {
-                    if (e.target === this) {
-                        this.classList.remove('active');
-                    }
-                });
-            });
-        }
-
-        // ===== عرض الأقسام =====
-        function showSection(sectionId) {
-            // إخفاء جميع الأقسام
-            document.querySelectorAll('section').forEach(section => {
-                section.style.display = 'none';
-            });
-
-            // إظهار القسم المطلوب
-            const targetSection = document.querySelector(`.${sectionId}-section`);
-            if (targetSection) {
-                targetSection.style.display = 'block';
-                
-                // تحديث البيانات حسب القسم
-                switch(sectionId) {
-                    case 'dashboard':
-                        updateDashboard();
-                        break;
-                    case 'bookings':
-                        loadBookingsTable();
-                        break;
-                    case 'courts':
-                        loadCourtsGrid();
-                        break;
-                    case 'customers':
-                        loadCustomersGrid();
-                        break;
-                    case 'reports':
-                        loadReports();
-                        break;
-                }
-            }
-        }
-
-        // ===== تحديث اللوحة الرئيسية =====
-        function updateDashboard() {
-            // تحديث العدادات
-            document.getElementById('activeBookingsCount').textContent = 
-                appData.bookings.filter(b => b.status === 'confirmed').length;
-
-            // تحديث جدول الحجوزات الأخيرة
-            updateRecentBookingsTable();
-
-            // تحديث الإحصائيات
-            updateStatsCards();
-        }
-
-        // ===== تحديث جدول الحجوزات الأخيرة =====
-        function updateRecentBookingsTable() {
-            const tableBody = document.getElementById('recentBookingsTable');
-            if (!tableBody) return;
-
-            const recentBookings = appData.bookings
-                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-                .slice(0, 5);
-
-            tableBody.innerHTML = recentBookings.map(booking => `
-                <tr>
-                    <td><strong>${booking.id}</strong></td>
-                    <td>${booking.customerName}</td>
-                    <td>${booking.courtName}</td>
-                    <td>${formatDate(booking.date)}</td>
-                    <td>${booking.time}</td>
-                    <td>${booking.price} ر.س</td>
-                    <td><span class="badge status-${booking.status}">${getStatusText(booking.status)}</span></td>
-                    <td>
-                        <button class="btn-icon" onclick="viewBooking('${booking.id}')" title="عرض">
-                            <i class="fas fa-eye"></i>
-                        </button>
-                        <button class="btn-icon" onclick="editBooking('${booking.id}')" title="تعديل">
-                            <i class="fas fa-edit"></i>
-                        </button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        // ===== تحميل جدول الحجوزات =====
-        function loadBookingsTable() {
-            const tableBody = document.getElementById('bookingsTable');
-            if (!tableBody) return;
-
-            tableBody.innerHTML = appData.bookings.map(booking => `
-                <tr>
-                    <td><input type="checkbox" class="booking-checkbox" value="${booking.id}"></td>
-                    <td><strong>${booking.id}</strong></td>
-                    <td>${booking.customerName}</td>
-                    <td>${booking.customerPhone}</td>
-                    <td>${booking.courtName}</td>
-                    <td>${formatDate(booking.date)}</td>
-                    <td>${booking.time}</td>
-                    <td>${booking.duration} ساعة</td>
-                    <td>${booking.price} ر.س</td>
-                    <td><span class="badge status-${booking.status}">${getStatusText(booking.status)}</span></td>
-                    <td>
-                        <div class="action-buttons">
-                            <button class="btn-icon" onclick="viewBooking('${booking.id}')" title="عرض">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button class="btn-icon" onclick="editBooking('${booking.id}')" title="تعديل">
-                                <i class="fas fa-edit"></i>
-                            </button>
-                            <button class="btn-icon" onclick="deleteBooking('${booking.id}')" title="حذف">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
-
-            // تحديث العدادات
-            document.getElementById('currentCount').textContent = appData.bookings.length;
-            document.getElementById('totalCount').textContent = appData.bookings.length;
-        }
-
-        // ===== تحميل شبكة الملاعب =====
-        function loadCourtsGrid() {
-            const grid = document.getElementById('courtsGrid');
-            if (!grid) return;
-
-            grid.innerHTML = appData.courts.map(court => `
-                <div class="court-card">
-                    <div class="court-image">
-                        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="${court.name}">
-                        <span class="court-badge ${court.status === 'active' ? 'available' : court.status === 'maintenance' ? 'warning' : 'booked'}">
-                            ${court.status === 'active' ? 'متاح' : court.status === 'maintenance' ? 'صيانة' : 'غير متاح'}
-                        </span>
-                    </div>
-                    <div class="court-content">
-                        <h4>${court.name}</h4>
-                        <p>ملعب ${court.type === 'football' ? 'كرة قدم' : court.type === 'basketball' ? 'كرة سلة' : 'تنس'}</p>
-                        
-                        <div class="court-features">
-                            <span class="court-feature">
-                                <i class="fas fa-users"></i> ${court.capacity} لاعب
-                            </span>
-                            <span class="court-feature">
-                                <i class="fas fa-clock"></i> ${court.price} ر.س/ساعة
-                            </span>
-                            <span class="court-feature">
-                                <i class="fas fa-star"></i> ${court.rating}
-                            </span>
-                        </div>
-                        
-                        <div class="court-stats">
-                            <span>${court.bookings} حجز</span>
-                        </div>
-                        
-                        <div class="court-actions">
-                            <button class="btn btn-outline" onclick="editCourt(${court.id})">تعديل</button>
-                            <button class="btn btn-primary" onclick="bookCourt(${court.id})">حجز</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ===== تحميل شبكة العملاء =====
-        function loadCustomersGrid() {
-            const grid = document.getElementById('customersGrid');
-            if (!grid) return;
-
-            grid.innerHTML = appData.customers.map(customer => `
-                <div class="customer-card">
-                    <div class="customer-avatar">
-                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=${customer.id}" alt="${customer.name}">
-                        <span class="customer-badge ${customer.type}">
-                            ${customer.type === 'vip' ? 'VIP' : customer.type === 'corporate' ? 'شركة' : 'عادي'}
-                        </span>
-                    </div>
-                    <div class="customer-info">
-                        <h4>${customer.name}</h4>
-                        <p>${customer.phone}</p>
-                        <p class="customer-email">${customer.email}</p>
-                        
-                        <div class="customer-stats">
-                            <div class="stat">
-                                <span class="stat-label">الحجوزات</span>
-                                <span class="stat-value">${customer.bookings}</span>
-                            </div>
-                            <div class="stat">
-                                <span class="stat-label">المصاريف</span>
-                                <span class="stat-value">${customer.totalSpent} ر.س</span>
-                            </div>
-                        </div>
-                        
-                        <div class="customer-actions">
-                            <button class="btn-icon" onclick="viewCustomer(${customer.id})">
-                                <i class="fas fa-eye"></i>
-                            </button>
-                            <button class="btn-icon" onclick="editCustomer(${customer.id})">
-                                <i class="fas fa-edit"></i>
-                            </button>
-                            <button class="btn-icon" onclick="messageCustomer(${customer.id})">
-                                <i class="fas fa-comment"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // ===== تحميل التقارير =====
-        function loadReports() {
-            // تحديث الرسوم البيانية
-            updateReportCharts();
-            
-            // تحديث جدول أفضل الملاعب
-            updateTopCourtsTable();
-        }
-
-        // ===== إدارة الحجوزات =====
-        function openNewBooking() {
-            showSection('booking');
-            goToStep(1);
-        }
-
-        function goToStep(step) {
-            // تحديث الخطوات
-            document.querySelectorAll('.wizard-step').forEach(stepEl => {
-                stepEl.classList.remove('active', 'completed');
-            });
-            
-            document.querySelectorAll('.wizard-step-content').forEach(content => {
-                content.classList.remove('active');
-            });
-
-            // تعيين الخطوة الحالية كنشطة
-            document.querySelector(`.wizard-step[data-step="${step}"]`).classList.add('active');
-            document.querySelector(`.wizard-step-content[data-step="${step}"]`).classList.add('active');
-
-            // تعيين الخطوات السابقة كمكتملة
-            for (let i = 1; i < step; i++) {
-                document.querySelector(`.wizard-step[data-step="${i}"]`).classList.add('completed');
-            }
-
-            // تحديث محتوى الخطوة
-            updateStepContent(step);
-        }
-
-        function updateStepContent(step) {
-            switch(step) {
-                case '1':
-                    // تحديث التاريخ المحدد
-                    document.getElementById('selectedDateText').textContent = 'اليوم';
-                    break;
-                case '2':
-                    // تحديث قائمة الأوقات
-                    updateTimeSlots();
-                    break;
-                case '3':
-                    // تحديث قائمة الملاعب
-                    updateCourtsSelection();
-                    break;
-                case '5':
-                    // تحديث ملخص الحجز
-                    updateBookingSummary();
-                    break;
-            }
-        }
-
-        function updateTimeSlots() {
-            const container = document.getElementById('timeSlots');
-            if (!container) return;
-
-            // إنشاء الأوقات من 8 صباحاً إلى 11 مساءً
-            let html = '';
-            for (let hour = 8; hour <= 23; hour++) {
-                for (let minute = 0; minute < 60; minute += 30) {
-                    if (hour === 23 && minute === 30) break;
-                    
-                    const time = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-                    const isBooked = Math.random() > 0.7; // محاكاة بعض الأوقات المحجوزة
-                    
-                    html += `
-                        <div class="time-slot ${isBooked ? 'booked' : ''}" data-time="${time}">
-                            ${time}
-                        </div>
-                    `;
-                }
-            }
-            
-            container.innerHTML = html;
-            
-            // إضافة مستمعي الأحداث
-            container.querySelectorAll('.time-slot:not(.booked)').forEach(slot => {
-                slot.addEventListener('click', function() {
-                    container.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
-                    this.classList.add('selected');
-                    
-                    // تحديث الوقت المحدد
-                    window.selectedTime = this.getAttribute('data-time');
-                    updateBookingSummary();
-                });
-            });
-        }
-
-        function updateCourtsSelection() {
-            const container = document.getElementById('courtsSelection');
-            if (!container) return;
-
-            container.innerHTML = appData.courts
-                .filter(court => court.status === 'active')
-                .map(court => `
-                    <div class="court-selection-card" data-court-id="${court.id}">
-                        <div class="court-image">
-                            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="${court.name}">
-                        </div>
-                        <div class="court-details">
-                            <h4>${court.name}</h4>
-                            <p>${court.capacity} لاعب • ${court.price} ر.س/ساعة</p>
-                            <div class="court-features">
-                                ${court.features.map(feature => 
-                                    `<span class="feature-tag">${getFeatureName(feature)}</span>`
-                                ).join('')}
-                            </div>
-                            <button class="btn btn-outline select-court-btn">اختيار</button>
-                        </div>
-                    </div>
-                `).join('');
-
-            // إضافة مستمعي الأحداث
-            container.querySelectorAll('.select-court-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const courtCard = this.closest('.court-selection-card');
-                    const courtId = courtCard.getAttribute('data-court-id');
-                    
-                    // تحديث الملاعب المحددة
-                    container.querySelectorAll('.court-selection-card').forEach(card => {
-                        card.classList.remove('selected');
-                    });
-                    courtCard.classList.add('selected');
-                    
-                    // تحديث الملعب المحدد
-                    window.selectedCourt = appData.courts.find(c => c.id == courtId);
-                    updateBookingSummary();
-                });
-            });
-        }
-
-        function updateBookingSummary() {
-            if (!window.selectedCourt || !window.selectedTime) return;
-
-            const duration = parseInt(document.getElementById('bookingDuration').value) || 2;
-            const players = parseInt(document.getElementById('playerCount').value) || 7;
-            const price = window.selectedCourt.price * duration;
-
-            // تحديث القيم
-            document.getElementById('summaryDate').textContent = document.getElementById('selectedDateText').textContent;
-            document.getElementById('summaryTime').textContent = `${window.selectedTime} - ${addHours(window.selectedTime, duration)}`;
-            document.getElementById('summaryCourt').textContent = window.selectedCourt.name;
-            document.getElementById('summaryDuration').textContent = `${duration} ساعة`;
-            document.getElementById('summaryPlayers').textContent = players;
-            document.getElementById('summaryPrice').textContent = `${price} ر.س`;
-            document.getElementById('summaryTotal').textContent = `${price} ر.س`;
-        }
-
-        function confirmBooking() {
-            const customerName = document.getElementById('customerName').value;
-            const customerPhone = document.getElementById('customerPhone').value;
-            const duration = parseInt(document.getElementById('bookingDuration').value);
-            const players = parseInt(document.getElementById('playerCount').value);
-            const notes = document.getElementById('bookingNotes').value;
-
-            if (!customerName || !customerPhone) {
-                showNotification('يرجى إدخال بيانات العميل', 'warning');
-                return;
-            }
-
-            if (!window.selectedCourt || !window.selectedTime) {
-                showNotification('يرجى اختيار الملعب والوقت', 'warning');
-                return;
-            }
-
-            // إنشاء حجز جديد
-            const newBooking = {
-                id: `SAL-2024-${String(appData.bookings.length + 1).padStart(3, '0')}`,
-                customerId: appData.customers.length + 1,
-                customerName: customerName,
-                customerPhone: customerPhone,
-                courtId: window.selectedCourt.id,
-                courtName: window.selectedCourt.name,
-                date: moment().format('YYYY-MM-DD'),
-                time: `${window.selectedTime} - ${addHours(window.selectedTime, duration)}`,
-                duration: duration,
-                players: players,
-                price: window.selectedCourt.price * duration,
-                status: 'pending',
-                payment: {
-                    method: '',
-                    deposit: 0,
-                    total: window.selectedCourt.price * duration,
-                    status: 'pending'
-                },
-                notes: notes,
-                createdAt: new Date().toISOString()
-            };
-
-            // إضافة الحجز
-            appData.bookings.unshift(newBooking);
-            
-            // تحديث localStorage
-            localStorage.setItem('sportsComplexData', JSON.stringify(appData));
-
-            // إظهار نموذج الدفع
-            openPaymentModal(newBooking.price);
-
-            // إعادة تعيين النموذج
-            resetBookingForm();
-
-            showNotification('تم إنشاء الحجز بنجاح!', 'success');
-        }
-
-        // ===== إدارة المدفوعات =====
-        function openPaymentModal(totalAmount) {
-            document.getElementById('paymentTotal').textContent = `${totalAmount} ر.س`;
-            document.getElementById('paymentDeposit').textContent = `${totalAmount * 0.5} ر.س`;
-            document.getElementById('paymentModal').classList.add('active');
-        }
-
-        function closePaymentModal() {
-            document.getElementById('paymentModal').classList.remove('active');
-        }
-
-        function processPayment() {
-            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
-            
-            // تحديث آخر حجز ببيانات الدفع
-            const lastBooking = appData.bookings[0];
-            lastBooking.payment.method = paymentMethod;
-            lastBooking.payment.deposit = lastBooking.price * 0.5;
-            lastBooking.payment.status = 'paid';
-            lastBooking.status = 'confirmed';
-
-            // تحديث localStorage
-            localStorage.setItem('sportsComplexData', JSON.stringify(appData));
-
-            // إغلاق المودال
-            closePaymentModal();
-
-            // إظهار إشعار
-            showNotification('تم الدفع بنجاح!', 'success');
-
-            // طباعة الفاتورة
-            printInvoice(lastBooking);
-        }
-
-        // ===== وظائف مساعدة =====
-        function formatDate(dateString) {
-            return moment(dateString).format('DD/MM/YYYY');
-        }
-
-        function getStatusText(status) {
-            const statusMap = {
-                'confirmed': 'مؤكد',
-                'pending': 'قيد الانتظار',
-                'cancelled': 'ملغي',
-                'completed': 'منتهي'
-            };
-            return statusMap[status] || status;
-        }
-
-        function getFeatureName(feature) {
-            const featureMap = {
-                'lights': 'إضاءة',
-                'ac': 'تكييف',
-                'showers': 'حمامات',
-                'lockers': 'خزائن',
-                'parking': 'موقف',
-                'cafeteria': 'كافيتريا'
-            };
-            return featureMap[feature] || feature;
-        }
-
-        function addHours(time, hours) {
-            const [hour, minute] = time.split(':').map(Number);
-            let newHour = hour + hours;
-            return `${newHour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
-        }
-
-        function resetBookingForm() {
-            document.getElementById('customerName').value = '';
-            document.getElementById('customerPhone').value = '';
-            document.getElementById('playerCount').value = '7';
-            document.getElementById('bookingDuration').value = '2';
-            document.getElementById('bookingNotes').value = '';
-            
-            window.selectedCourt = null;
-            window.selectedTime = null;
-            
-            // العودة للخطوة الأولى
-            goToStep(1);
-        }
-
-        function showNotification(message, type = 'info') {
+        let appData = JSON.parse(localStorage.getItem('salamAcademyData')) || defaultData;
+
+        // --- Helpers ---
+        const saveData = () => localStorage.setItem('salamaAcademyData', JSON.stringify(appData));
+        
+        const formatCurrency = (amount) => `${amount.toLocaleString()} ر.س`;
+        
+        const showNotification = (message, type = 'success') => {
             const container = document.getElementById('notificationContainer');
-            
-            const notification = document.createElement('div');
-            notification.className = `notification ${type}`;
-            notification.innerHTML = `
-                <div class="notification-icon">
-                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
-                </div>
-                <div class="notification-content">
-                    <p>${message}</p>
-                </div>
-                <button class="notification-close" onclick="this.parentElement.remove()">
-                    <i class="fas fa-times"></i>
-                </button>
+            const notif = document.createElement('div');
+            notif.className = `notification ${type}`;
+            notif.innerHTML = `
+                <div class="notification-icon"><i class="fas fa-${type === 'success' ? 'check' : 'exclamation'}-circle"></i></div>
+                <div>${message}</div>
             `;
-            
-            container.appendChild(notification);
-            
-            // إزالة الإشعار تلقائياً بعد 5 ثوان
-            setTimeout(() => {
-                if (notification.parentElement) {
-                    notification.remove();
-                }
-            }, 5000);
-        }
+            container.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        };
 
-        function showLoading() {
-            document.getElementById('loadingOverlay').style.display = 'flex';
-        }
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 800, once: true });
+            initParticles();
+            updateUI();
+            document.getElementById('currentDateDisplay').textContent = moment().format('dddd, MMMM Do YYYY');
+            
+            // Show Dashboard by default
+            showSection('dashboard');
+        });
 
-        function hideLoading() {
-            document.getElementById('loadingOverlay').style.display = 'none';
+        // --- Navigation ---
+        function showSection(sectionId) {
+            // Update Menu
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            const activeLink = document.getElementById(`nav-${sectionId}`);
+            if(activeLink) activeLink.classList.add('active');
+
+            // Toggle Sections
+            document.querySelectorAll('main section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // Special Handling
+            if (sectionId === 'booking') {
+                // Re-render calendar if necessary to fix hidden element rendering
+                setTimeout(() => { 
+                    if(calendar) calendar.updateSize(); 
+                    loadCalendarEvents();
+                }, 100);
+                // Reset wizard
+                goToStep(1);
+            }
+            
+            if (sectionId === 'dashboard') updateDashboard();
+            if (sectionId === 'bookings') renderBookingsTable();
+            if (sectionId === 'courts') renderCourtsGrid();
         }
 
         function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('closed');
-            document.getElementById('mainContent').classList.toggle('expanded');
+            document.getElementById('sidebar').classList.toggle('active');
         }
 
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-            } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
+        // --- Particles ---
+        function initParticles() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 50, density: { enable: true, value_area: 800 } },
+                    color: { value: "#ffffff" },
+                    opacity: { value: 0.3 },
+                    size: { value: 3 },
+                    line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.2, width: 1 }
                 }
-            }
+            });
         }
 
-        function handleScroll() {
-            const header = document.getElementById('header');
-            if (window.scrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
+        // --- Dashboard & Stats ---
+        function updateUI() {
+            updateDashboard();
+            renderCourtsGrid();
         }
 
-        // ===== تهيئة الرسوم البيانية =====
-        function initCharts() {
-            // رسم بياني للإيرادات
-            const revenueCtx = document.getElementById('revenueChart');
-            if (revenueCtx) {
-                new Chart(revenueCtx, {
-                    type: 'line',
-                    data: {
-                        labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
-                        datasets: [{
-                            label: 'الإيرادات',
-                            data: [65000, 59000, 80000, 81000, 56000, 55000, 40000, 78000, 85000, 92000, 88000, 95000],
-                            borderColor: '#2E86C1',
-                            backgroundColor: 'rgba(46, 134, 193, 0.1)',
-                            tension: 0.4,
-                            fill: true
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                display: false
-                            }
-                        }
-                    }
-                });
-            }
-
-            // رسم بياني للحجوزات
-            const bookingsCtx = document.getElementById('bookingsChart');
-            if (bookingsCtx) {
-                new Chart(bookingsCtx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['كرة قدم', 'كرة سلة', 'تنس', 'قاعة رياضية'],
-                        datasets: [{
-                            data: [65, 20, 10, 5],
-                            backgroundColor: [
-                                '#2E86C1',
-                                '#28B463',
-                                '#F39C12',
-                                '#E74C3C'
-                            ]
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                position: 'bottom'
-                            }
-                        }
-                    }
-                });
-            }
+        function updateDashboard() {
+            document.getElementById('stat-total-bookings').textContent = appData.bookings.length;
+            const revenue = appData.bookings.reduce((sum, b) => sum + (b.price || 0), 0);
+            document.getElementById('stat-total-revenue').textContent = formatCurrency(revenue);
+            
+            // Recent Bookings (Top 5)
+            const tbody = document.getElementById('recentBookingsTable');
+            const recent = [...appData.bookings].sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 5);
+            
+            tbody.innerHTML = recent.length ? recent.map(b => `
+                <tr>
+                    <td>#${b.id.substring(b.id.length-4)}</td>
+                    <td>${b.customerName}</td>
+                    <td>${b.courtName}</td>
+                    <td>${b.time}</td>
+                    <td>${formatCurrency(b.price)}</td>
+                    <td><span class="badge status-${b.status}">${getStatusLabel(b.status)}</span></td>
+                </tr>
+            `).join('') : '<tr><td colspan="6" class="text-center">لا توجد حجوزات حتى الآن</td></tr>';
+            
+            document.getElementById('activeBookingsCount').textContent = appData.bookings.filter(b => b.status === 'confirmed' || b.status === 'pending').length;
         }
 
-        // ===== طباعة الفاتورة =====
-        function printInvoice(booking) {
-            const invoiceContent = `
-                <div style="font-family: 'Cairo', sans-serif; padding: 20px; max-width: 400px;">
-                    <div style="text-align: center; margin-bottom: 20px;">
-                        <h2 style="color: #2E86C1;">ملاعب السلام</h2>
-                        <p>رقم الفاتورة: ${booking.id}</p>
-                        <p>${new Date().toLocaleDateString('ar-SA')}</p>
+        function getStatusLabel(status) {
+            const labels = { 'confirmed': 'مؤكد', 'pending': 'انتظار', 'cancelled': 'ملغي', 'completed': 'منتهي' };
+            return labels[status] || status;
+        }
+
+        // --- Booking Wizard Logic ---
+        let selectedBooking = { date: null, time: null, court: null };
+
+        let calendar;
+        function initCalendar() {
+            const calendarEl = document.getElementById('bookingCalendar');
+            calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'ar',
+                direction: 'rtl',
+                initialView: 'dayGridMonth',
+                headerToolbar: { right: 'today prev,next', center: 'title', left: '' },
+                selectable: true,
+                select: (info) => {
+                    selectedBooking.date = info.startStr;
+                    document.getElementById('selectedDateText').textContent = moment(info.startStr).format('YYYY-MM-DD');
+                    nextStep(2);
+                }
+            });
+            calendar.render();
+        }
+        
+        // Initialize calendar only when booking section is first accessed or in DOM
+        initCalendar();
+
+        function generateTimeSlots() {
+            const container = document.getElementById('timeSlots');
+            container.innerHTML = '';
+            const times = ['16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00'];
+            
+            times.forEach(t => {
+                // Check availability (simple mock check)
+                const isBooked = appData.bookings.some(b => 
+                    b.date === selectedBooking.date && b.time.startsWith(t) && b.status !== 'cancelled'
+                );
+                
+                const div = document.createElement('div');
+                div.className = `time-slot ${isBooked ? 'booked' : ''}`;
+                div.textContent = t;
+                if(!isBooked) {
+                    div.onclick = () => {
+                        document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                        div.classList.add('selected');
+                        selectedBooking.time = t;
+                        updateSummary();
+                    };
+                }
+                container.appendChild(div);
+            });
+        }
+
+        function renderCourtsInWizard() {
+            const container = document.getElementById('courtsSelection');
+            container.innerHTML = appData.courts.filter(c => c.status === 'active').map(c => `
+                <div class="court-card ${selectedBooking.court?.id === c.id ? 'selected' : ''}" 
+                     style="cursor:pointer; border: ${selectedBooking.court?.id === c.id ? '2px solid var(--primary)' : '1px solid #eee'}"
+                     onclick="selectCourt(${c.id})">
+                    <div class="court-image">
+                        <img src="${c.image}" alt="${c.name}">
+                        <span class="court-badge bg-primary">${c.price} ر.س/س</span>
                     </div>
-                    
-                    <div style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
-                        <p><strong>العميل:</strong> ${booking.customerName}</p>
-                        <p><strong>الهاتف:</strong> ${booking.customerPhone}</p>
-                    </div>
-                    
-                    <div style="margin-bottom: 20px;">
-                        <p><strong>الملعب:</strong> ${booking.courtName}</p>
-                        <p><strong>التاريخ:</strong> ${booking.date}</p>
-                        <p><strong>الوقت:</strong> ${booking.time}</p>
-                        <p><strong>المدة:</strong> ${booking.duration} ساعة</p>
-                        <p><strong>عدد اللاعبين:</strong> ${booking.players}</p>
-                    </div>
-                    
-                    <div style="border-top: 2px solid #eee; padding-top: 10px; margin-top: 10px;">
-                        <p style="display: flex; justify-content: space-between;">
-                            <span>السعر:</span>
-                            <span>${booking.price} ر.س</span>
-                        </p>
-                        <p style="display: flex; justify-content: space-between; font-size: 18px; font-weight: bold;">
-                            <span>الإجمالي:</span>
-                            <span>${booking.price} ر.س</span>
-                        </p>
-                    </div>
-                    
-                    <div style="margin-top: 20px; padding: 10px; background: #f8f9fa; border-radius: 5px;">
-                        <p style="text-align: center; color: #666; font-size: 12px;">
-                            شكراً لتعاملكم مع ملاعب السلام<br>
-                            للاستفسار: 0501234567
-                        </p>
+                    <div class="court-content">
+                        <h5>${c.name}</h5>
+                        <div class="court-features">
+                            <span class="feature-tag"><i class="fas fa-users"></i> 5v5</span>
+                            <span class="feature-tag"><i class="fas fa-wifi"></i> WiFi</span>
+                        </div>
                     </div>
                 </div>
-            `;
+            `).join('');
+        }
 
-            const printWindow = window.open('', '_blank');
-            printWindow.document.write(`
-                <html>
-                <head>
-                    <title>فاتورة حجز - ${booking.id}</title>
-                    <style>
-                        body { font-family: 'Cairo', sans-serif; margin: 0; padding: 20px; }
-                        @media print {
-                            body { padding: 0; }
-                        }
-                    </style>
+        function selectCourt(id) {
+            selectedBooking.court = appData.courts.find(c => c.id === id);
+            renderCourtsInWizard();
+            updateSummary();
+        }
+
+        function nextStep(step) {
+            goToStep(step);
+            if(step === 2) generateTimeSlots();
+            if(step === 3) renderCourtsInWizard();
+            if(step === 4) updateSummary();
+        }
+
+        function prevStep(step) { goToStep(step); }
+
+        function goToStep(step) {
+            // Headers
+            document.querySelectorAll('.wizard-step').forEach(el => {
+                el.classList.remove('active', 'completed');
+                if(parseInt(el.dataset.step) < step) el.classList.add('completed');
+            });
+            document.querySelector(`.wizard-step[data-step="${step}"]`).classList.add('active');
+
+            // Content
+            document.querySelectorAll('.wizard-step-content').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.wizard-step-content[data-step="${step}"]`).classList.add('active');
+        }
+
+        function updateSummary() {
+            document.getElementById('summaryCourt').textContent = selectedBooking.court?.name || '-';
+            document.getElementById('summaryDate').textContent = selectedBooking.date || '-';
+            document.getElementById('summaryTime').textContent = selectedBooking.time ? `${selectedBooking.time} - 1 ساعة` : '-';
+            document.getElementById('summaryPrice').textContent = selectedBooking.court ? formatCurrency(selectedBooking.court.price) : '0 ر.س';
+        }
+
+        function confirmBooking() {
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+
+            if (!selectedBooking.date || !selectedBooking.time || !selectedBooking.court) {
+                showNotification('يرجى إكمال اختيار التاريخ والوقت والملعب', 'error');
+                return;
+            }
+            if (!name || !phone) {
+                showNotification('يرجى إدخال اسم العميل ورقم الهاتف', 'error');
+                return;
+            }
+
+            const newBooking = {
+                id: 'BK-' + Date.now().toString().slice(-6),
+                customerId: name,
+                customerName: name,
+                customerPhone: phone,
+                courtId: selectedBooking.court.id,
+                courtName: selectedBooking.court.name,
+                date: selectedBooking.date,
+                time: selectedBooking.time,
+                price: selectedBooking.court.price,
+                status: 'confirmed',
+                createdAt: new Date().toISOString()
+            };
+
+            appData.bookings.push(newBooking);
+            saveData();
+            showNotification('تم الحجز بنجاح!');
+            
+            // Print Invoice
+            printInvoice(newBooking);
+
+            // Reset
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            selectedBooking = { date: null, time: null, court: null };
+            showSection('dashboard');
+        }
+
+        function printInvoice(booking) {
+            const win = window.open('', '', 'width=400,height=600');
+            win.document.write(`
+                <html dir="rtl">
+                <head><title>فاتورة - ${booking.id}</title>
+                <style>body{font-family:sans-serif;padding:20px;text-align:center;} h2{color:#2E86C1;} table{width:100%;margin-top:20px;border-collapse:collapse;} th,td{border:1px solid #ddd;padding:10px;}</style>
                 </head>
                 <body>
-                    ${invoiceContent}
-                    <script>
-                        window.onload = function() {
-                            window.print();
-                            setTimeout(function() {
-                                window.close();
-                            }, 500);
-                        }
-                    </script>
+                    <h2>ملاعب السلام</h2>
+                    <p>فاتورة حجز</p>
+                    <h3>${booking.id}</h3>
+                    <hr>
+                    <p><strong>العميل:</strong> ${booking.customerName}</p>
+                    <p><strong>التاريخ:</strong> ${booking.date}</p>
+                    <p><strong>الوقت:</strong> ${booking.time}</p>
+                    <p><strong>الملعب:</strong> ${booking.courtName}</p>
+                    <br>
+                    <h1>${formatCurrency(booking.price)}</h1>
+                    <p>شكراً لحجزكم معنا!</p>
+                    <script>window.print();setTimeout(()=>window.close(),1000);<\/script>
                 </body>
                 </html>
             `);
         }
 
-        // ===== تصدير البيانات =====
-        function exportData(type) {
-            let data, filename, contentType;
-            
-            switch(type) {
-                case 'bookings':
-                    data = JSON.stringify(appData.bookings, null, 2);
-                    filename = 'حجوزات-ملاعب-السلام.json';
-                    contentType = 'application/json';
-                    break;
-                case 'customers':
-                    data = JSON.stringify(appData.customers, null, 2);
-                    filename = 'عملاء-ملاعب-السلام.json';
-                    contentType = 'application/json';
-                    break;
-                case 'reports':
-                    data = generateReportCSV();
-                    filename = 'تقرير-ملاعب-السلام.csv';
-                    contentType = 'text/csv';
-                    break;
+        // --- Bookings List ---
+        function renderBookingsTable(data = appData.bookings) {
+            const tbody = document.getElementById('bookingsTable');
+            if(data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center">لا توجد بيانات</td></tr>';
+                return;
             }
-            
-            const blob = new Blob([data], { type: contentType });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            a.click();
-            URL.revokeObjectURL(url);
+
+            tbody.innerHTML = data.map(b => `
+                <tr>
+                    <td>${b.id}</td>
+                    <td>${b.customerName}</td>
+                    <td>${b.customerPhone}</td>
+                    <td>${b.courtName}</td>
+                    <td>${b.date}<br><small>${b.time}</small></td>
+                    <td>${formatCurrency(b.price)}</td>
+                    <td><span class="badge status-${b.status}">${getStatusLabel(b.status)}</span></td>
+                    <td>
+                        <button class="btn-icon" title="طباعة" onclick='printInvoice(${JSON.stringify(b)})'><i class="fas fa-print"></i></button>
+                        <button class="btn-icon text-danger" title="إلغاء" onclick="cancelBooking('${b.id}')"><i class="fas fa-times"></i></button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
-        // ===== دعم الطباعة =====
-        window.addEventListener('beforeprint', () => {
-            document.querySelectorAll('.modal').forEach(modal => modal.style.display = 'none');
+        function filterBookings() {
+            const query = document.getElementById('searchBookingsInput').value.toLowerCase();
+            const filtered = appData.bookings.filter(b => 
+                b.customerName.toLowerCase().includes(query) || 
+                b.id.toLowerCase().includes(query)
+            );
+            renderBookingsTable(filtered);
+        }
+
+        function cancelBooking(id) {
+            if(confirm('هل أنت متأكد من إلغاء هذا الحجز؟')) {
+                const booking = appData.bookings.find(b => b.id === id);
+                if(booking) {
+                    booking.status = 'cancelled';
+                    saveData();
+                    renderBookingsTable();
+                    showNotification('تم إلغاء الحجز', 'warning');
+                }
+            }
+        }
+
+        function exportBookings() {
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "ID,Customer,Phone,Court,Date,Time,Price,Status\n"
+                + appData.bookings.map(e => `${e.id},${e.customerName},${e.customerPhone},${e.courtName},${e.date},${e.time},${e.price},${e.status}`).join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "bookings.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- Courts Management ---
+        function renderCourtsGrid() {
+            const grid = document.getElementById('courtsGrid');
+            grid.innerHTML = appData.courts.map(c => `
+                <div class="court-card">
+                    <div class="court-image">
+                        <img src="${c.image}" alt="${c.name}">
+                        <span class="court-badge ${c.status === 'active' ? 'bg-success' : 'bg-warning'}">
+                            ${c.status === 'active' ? 'متاح' : 'صيانة'}
+                        </span>
+                    </div>
+                    <div class="court-content">
+                        <h4>${c.name}</h4>
+                        <p class="text-gray mb-2"><i class="fas fa-tag"></i> ${c.type} | <i class="fas fa-money-bill"></i> ${formatCurrency(c.price)}</p>
+                        <div class="d-flex justify-between">
+                            <button class="btn btn-outline btn-sm" onclick="editCourt(${c.id})"><i class="fas fa-edit"></i> تعديل</button>
+                            <button class="btn btn-primary btn-sm" onclick="showSection('booking'); selectCourt(${c.id}); nextStep(4)">حجز</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCourtModal() {
+            document.getElementById('courtForm').reset();
+            document.getElementById('courtId').value = '';
+            document.getElementById('courtModalTitle').textContent = 'إضافة ملعب جديد';
+            document.getElementById('courtModal').classList.add('active');
+        }
+
+        function closeCourtModal() {
+            document.getElementById('courtModal').classList.remove('active');
+        }
+
+        function editCourt(id) {
+            const court = appData.courts.find(c => c.id === id);
+            document.getElementById('courtId').value = court.id;
+            document.getElementById('courtName').value = court.name;
+            document.getElementById('courtType').value = court.type;
+            document.getElementById('courtPrice').value = court.price;
+            document.getElementById('courtStatus').value = court.status;
+            document.getElementById('courtModalTitle').textContent = 'تعديل الملعب';
+            document.getElementById('courtModal').classList.add('active');
+        }
+
+        document.getElementById('courtForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('courtId').value;
+            const newCourt = {
+                id: id ? parseInt(id) : Date.now(),
+                name: document.getElementById('courtName').value,
+                type: document.getElementById('courtType').value,
+                price: parseInt(document.getElementById('courtPrice').value),
+                status: document.getElementById('courtStatus').value,
+                image: `https://picsum.photos/seed/${Date.now()}/400/200` // Random image for demo
+            };
+
+            if (id) {
+                const index = appData.courts.findIndex(c => c.id == id);
+                newCourt.image = appData.courts[index].image; // Keep image
+                appData.courts[index] = newCourt;
+                showNotification('تم تحديث بيانات الملعب');
+            } else {
+                appData.courts.push(newCourt);
+                showNotification('تم إضافة الملعب بنجاح');
+            }
+
+            saveData();
+            renderCourtsGrid();
+            closeCourtModal();
         });
 
-        // ===== تعيين المتغيرات العامة =====
-        window.showSection = showSection;
-        window.openNewBooking = openNewBooking;
-        window.openCourtModal = openCourtModal;
-        window.closeCourtModal = closeCourtModal;
-        window.openCustomerModal = openCustomerModal;
-        window.closeCustomerModal = closeCustomerModal;
-        window.exportData = exportData;
-        window.showNotification = showNotification;
-
-        // ===== تهيئة عند التحميل =====
-        setTimeout(() => {
-            document.body.classList.add('loaded');
-        }, 100);
+        // --- Calendar Events Helper ---
+        function loadCalendarEvents() {
+            if(!calendar) return;
+            const events = appData.bookings.filter(b => b.status !== 'cancelled').map(b => ({
+                title: b.courtName,
+                start: b.date + 'T' + b.time,
+                color: b.status === 'confirmed' ? '#28B463' : '#F39C12'
+            }));
+            calendar.removeAllEvents();
+            calendar.addEventSource(events);
+        }
     </script>
 </body>
 </html>
